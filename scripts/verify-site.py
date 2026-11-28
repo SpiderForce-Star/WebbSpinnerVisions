@@ -95,8 +95,6 @@ def main():
             ("/ai.html", "ai-desktop"),
             ("/video.html", "video-desktop"),
             ("/about.html", "about-desktop"),
-            ("/services.html", "services-desktop"),
-            ("/marketing.html", "marketing-desktop"),
             ("/logo.html", "logo-desktop"),
             ("/hosting.html", "hosting-desktop"),
         ]:
@@ -130,6 +128,11 @@ def main():
         d.wait_for_timeout(400)
         if not d.url.endswith("video.html"):
             ISSUES.append(f"films.html did not redirect, url={d.url}")
+        for src, dest in (("/services.html", "index.html"), ("/marketing.html", "index.html")):
+            d.goto(BASE + src, wait_until="domcontentloaded")
+            d.wait_for_timeout(400)
+            if not d.url.endswith(dest):
+                ISSUES.append(f"{src} did not redirect, url={d.url}")
         if "Promo" in joined or "from $1,000" in joined or "$600" in joined or "$1,750" in joined:
             ISSUES.append(f"stale package option: {joined}")
 
@@ -161,6 +164,28 @@ def main():
         )
         if not attrs["muted"] or not attrs["playsInline"] or attrs["cover"] != "cover":
             ISSUES.append(f"intro video attrs {attrs}")
+        phone = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+        pp = phone.new_page()
+        pp.goto(f"{BASE}/index.html", wait_until="domcontentloaded", timeout=30000)
+        pp.locator("#intro-service.is-on").wait_for(timeout=8000)
+        portrait = pp.locator("#intro-video").evaluate(
+            """(v) => ({
+              fit: getComputedStyle(v).objectFit,
+              back: getComputedStyle(document.getElementById('intro-video-back')).display,
+              help: document.querySelector('.intro-help').innerText.trim(),
+              actionsTop: document.querySelector('.intro-actions').getBoundingClientRect().top,
+              videoBottom: (window.innerHeight + Math.min(window.innerHeight, window.innerWidth * 9 / 16)) / 2
+            })"""
+        )
+        if portrait["fit"] != "contain":
+            ISSUES.append(f"portrait intro fit {portrait['fit']}")
+        if portrait["back"] == "none":
+            ISSUES.append("portrait backdrop video is hidden")
+        if "Tap Enter for sound" not in portrait["help"]:
+            ISSUES.append(f"portrait helper copy {portrait['help']!r}")
+        if portrait["actionsTop"] < portrait["videoBottom"] - 4:
+            ISSUES.append(f"portrait controls cover the film {portrait}")
+        phone.close()
         ip.locator("#intro-enter").click()
         ip.wait_for_timeout(400)
         after = ip.locator("#intro-video").evaluate("(v) => ({ loop: v.loop, hiddenEnter: document.getElementById('intro-enter').hidden })")

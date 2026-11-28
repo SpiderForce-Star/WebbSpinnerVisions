@@ -1196,6 +1196,17 @@ figure { margin: 0; }
   object-fit: cover;
   background: #000;
 }
+.intro-video-back {
+  display: none;
+  position: absolute;
+  z-index: 0;
+  inset: -12%;
+  width: 124%;
+  height: 124%;
+  object-fit: cover;
+  background: #000;
+  filter: blur(22px) brightness(0.55) saturate(1.15);
+}
 .intro-shade {
   position: absolute;
   inset: 0;
@@ -1247,6 +1258,7 @@ figure { margin: 0; }
   color: var(--muted);
   font-size: 0.95rem;
 }
+.intro-help-narrow { display: none; }
 .intro-actions {
   display: flex;
   flex-wrap: wrap;
@@ -1307,6 +1319,46 @@ figure { margin: 0; }
   to { opacity: 0; transform: scale(1.06); }
 }
 html.intro-done .intro { display: none !important; }
+
+/* Portrait: show the full 16:9 frame so the wordmark is not side-cropped.
+   A blurred copy of the film fills the bars. Controls sit in the lower bar. */
+@media (max-width: 900px) and (orientation: portrait) {
+  #intro-video {
+    inset: auto;
+    left: 0;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    top: 50%;
+    transform: translateY(-50%);
+    object-fit: contain;
+    z-index: 1;
+    background: transparent;
+  }
+  .intro-video-back { display: block; }
+  .intro-shade {
+    z-index: 1;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0) 34%, rgba(0, 0, 0, 0) 56%, rgba(0, 0, 0, 0.72) 74%, rgba(0, 0, 0, 0.92) 100%);
+  }
+  .intro-ui {
+    z-index: 2;
+    gap: 0.4rem;
+    padding-bottom: calc(0.85rem + env(safe-area-inset-bottom));
+  }
+  .intro-kicker { font-size: 0.68rem; }
+  .intro-service {
+    font-size: clamp(1.02rem, 4.4vw, 1.28rem);
+    max-width: 26ch;
+    min-height: 2.4em;
+    letter-spacing: -0.03em;
+  }
+  .intro-help { font-size: 0.8rem; max-width: 22rem; }
+  .intro-help-wide { display: none; }
+  .intro-help-narrow { display: inline; }
+  .intro-enter { min-height: 52px; min-width: 8.2rem; padding: 0.4rem 0.95rem; }
+  .intro-enter-label { font-size: 1.12rem; }
+  .intro-enter-sub { font-size: 0.68rem; }
+}
 body.intro-lock { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
