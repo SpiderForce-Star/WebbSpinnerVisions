@@ -3,26 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Marketing | Video, site, and X for local businesses — WSV</title>
-  <meta name="description" content="How Webb Spinner Visions uses a site you own, visual sales, and X to get a local business found and contacted. Launch $700, Grow $1,250, Heavy $2,000.">
+  <title>Marketing | Site, film, and a path to contact — WSV</title>
+  <meta name="description" content="How Webb Spinner Visions uses a site you own, film, and social to get a local business found. Launch $700, Grow $1,250, Heavy $2,000. Nashville studio.">
+  <meta name="theme-color" content="#070708">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://webbspinnervisions.net/marketing.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Marketing | Video, site, and X for local businesses — WSV">
-  <meta property="og:description" content="How Webb Spinner Visions uses a site you own, visual sales, and X to get a local business found and contacted. Launch $700, Grow $1,250, Heavy $2,000.">
+  <meta property="og:site_name" content="Webb Spinner Visions">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Marketing | Site, film, and a path to contact — WSV">
+  <meta property="og:description" content="How Webb Spinner Visions uses a site you own, film, and social to get a local business found. Launch $700, Grow $1,250, Heavy $2,000. Nashville studio.">
   <meta property="og:url" content="https://webbspinnervisions.net/marketing.html">
   <meta property="og:image" content="https://webbspinnervisions.net/assets/brand/shield-mark.png">
+  <meta property="og:image:alt" content="Webb Spinner Visions shield — chrome spider on a web">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@Webb__X">
-  <meta name="twitter:title" content="Marketing | Video, site, and X for local businesses — WSV">
-  <meta name="twitter:description" content="How Webb Spinner Visions uses a site you own, visual sales, and X to get a local business found and contacted. Launch $700, Grow $1,250, Heavy $2,000.">
+  <meta name="twitter:title" content="Marketing | Site, film, and a path to contact — WSV">
+  <meta name="twitter:description" content="How Webb Spinner Visions uses a site you own, film, and social to get a local business found. Launch $700, Grow $1,250, Heavy $2,000. Nashville studio.">
+  <meta name="twitter:image" content="https://webbspinnervisions.net/assets/brand/shield-mark.png">
+  <meta name="twitter:image:alt" content="Webb Spinner Visions shield — chrome spider on a web">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+  <link rel="preload" href="assets/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/site.css">
+  <script>
+    try {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches || sessionStorage.getItem("wsv-intro") === "seen")
+        document.documentElement.classList.add("intro-done");
+    } catch (e) {}
+  </script>
   
 </head>
 <body>
@@ -35,14 +46,10 @@
         <span class="brand-text"><strong>WEBB SPINNER</strong><span>Visions</span></span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-          <a href="index.html">Home</a>
-          <a href="play.html">Play</a>
           <a href="work.html">Work</a>
           <a href="websites.html">Websites</a>
-          <a href="services.html">Services</a>
-          <a href="ai.html">AI</a>
-          <a href="films.html">Films</a>
-          <a href="marketing.html" class="is-active">Marketing</a>
+          <a href="video.html">Video</a>
+          <a href="ai.html">AI consulting</a>
           <a href="about.html">About</a>
           <a class="btn btn-primary nav-cta" href="contact.html">Contact Us</a>
       </nav>
@@ -53,15 +60,17 @@
     </div>
   </header>
   <nav class="drawer" id="drawer" hidden aria-label="Mobile">
-        <a href="index.html">Home</a>
-        <a href="play.html">Play</a>
         <a href="work.html">Work</a>
         <a href="websites.html">Websites</a>
-        <a href="services.html">Services</a>
-        <a href="ai.html">AI</a>
-        <a href="films.html">Films</a>
-        <a href="marketing.html" class="is-active">Marketing</a>
+        <a href="video.html">Video</a>
+        <a href="ai.html">AI consulting</a>
         <a href="about.html">About</a>
+        <a href="logo.html">Logo & animation</a>
+        <a href="hosting.html">Hosting setup</a>
+        <a href="play.html">Play</a>
+        <a href="services.html">Services</a>
+        <a href="marketing.html" class="is-active" aria-current="page">Marketing</a>
+        <a href="contact.html">Contact</a>
         <a class="btn btn-primary" href="contact.html">Contact Us</a>
   </nav>
   <main id="main">
@@ -69,26 +78,26 @@
     <header class="page-hero">
       <div class="wrap">
         <p class="eyebrow">Marketing</p>
-        <h1 class="display metal">Video. Site. X. Then they contact you.</h1>
-        <p class="lede">A local business gets found when the storefront asks for the job, the look matches across truck and phone, and the same name shows up where buyers already look.</p>
+        <h1 class="display metal">The name, in the places buyers look.</h1>
+        <p class="lede">A local business gets found when the storefront asks for the job, the look matches across truck and phone, and the same name shows up where people already are.</p>
       </div>
     </header>
     <section class="section">
       <div class="wrap cap-grid">
-        <article class="card"><h3>The site</h3><p>Launch, Grow, or Heavy. Clear offer, real photos, contact form to your email. Hosted on your accounts so you are not paying rent to be found.</p></article>
-        <article class="card"><h3>The motion</h3><p>Grow and Heavy include an animated hero from your photos and logo — the same asset that pins on Facebook, Instagram, and X. Launch starts with a professional photo hero.</p></article>
-        <article class="card"><h3>The feed</h3><p>X, Facebook, Instagram, YouTube — formats that fit each channel. We do not drown you in a 30-post calendar you will not keep.</p></article>
-        <article class="card"><h3>Local presence</h3><p>Service-area language, hours, map, and a path to message. Nearby buyers should not have to hunt.</p></article>
-        <article class="card"><h3>Lead path</h3><p>One honest CTA: Contact Us. No fake calendars. Inquiries land in the inbox you already live in.</p></article>
-        <article class="card"><h3>Visual sales</h3><p>Logo, film, cards, leave-behinds — quoted after a meeting, often bundled with a site. Not a menu price.</p></article>
+        <article class="card"><h3>The site</h3><p>Launch, Grow, or Heavy. Clear offer, real photos, contact form to your email. Hosted on your accounts. <a href="websites.html">See the packages</a>.</p></article>
+        <article class="card"><h3>The motion</h3><p>Grow and Heavy include an animated hero from your photos and logo. Launch starts with a professional photo hero. <a href="video.html">Film samples</a>.</p></article>
+        <article class="card"><h3>The feed</h3><p>X, Facebook, Instagram, YouTube — a format that fits the channel. We do not hand you a 30-post calendar you will not keep.</p></article>
+        <article class="card"><h3>Local presence</h3><p>Service-area language, hours, a map, and a path to write. Nearby buyers should be able to find the next step.</p></article>
+        <article class="card"><h3>Lead path</h3><p>One honest CTA: Contact Us. Inquiries land in the inbox you already use.</p></article>
+        <article class="card"><h3>Visual sales</h3><p>Logo, film, cards, leave-behinds — quoted after a meeting, often bundled with a site.</p></article>
       </div>
     </section>
     <section class="section">
       <div class="wrap-narrow prose">
         <h2>Motion when it earns the call</h2>
-        <p>Still photos get scrolled past. A logo in motion holds the frame. Pin one strong video and it works while you are on the job. That is why Grow and Heavy include the animated hero — not as décor, as distribution.</p>
-        <p>Launch is the standard-profile start: a professional still or slow-rotating social photos. Visual sales — logo animation, 30-second hooks, longer pieces — are quoted after we see what you sell.</p>
-        <p>We started in video, moved into websites, and now ship the system: storefront that asks for the job, look that matches across the truck and the phone, social that keeps the name in the room.</p>
+        <p>A logo in motion holds the frame. Pin one strong video and it works while you are on the job. That is why Grow and Heavy include the animated hero — the same asset can live on the site and on social.</p>
+        <p>Launch is the standard-profile start: a professional still or slow-rotating social photos. Visual sales — logo animation, short hooks, longer pieces — are quoted after we see what you sell.</p>
+        <p>We started in video, moved into websites, and now ship the system: a storefront that asks for the job, a look that matches, and a name that stays in the room. AI consulting is the same idea applied to a workflow. <a href="ai.html">Read how an engagement works</a>.</p>
       </div>
     </section>
     <section class="section" id="contact">
@@ -103,7 +112,7 @@
           <input type="hidden" name="_captcha" value="false">
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_next" value="https://webbspinnervisions.net/marketing.html?sent=true#contact">
-          <input class="honey" type="text" name="_honey" tabindex="-1" autocomplete="off">
+          <input class="honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label>Name
             <input type="text" name="name" required autocomplete="name" placeholder="Your name">
           </label>
@@ -116,7 +125,7 @@
           <label>Website or socials
             <input type="text" name="website_or_socials" placeholder="Site, Facebook, Instagram, X…">
           </label>
-          <label>Package interest
+          <label>What you need
             <select id="package" name="package">
               <option value="">Select interest…</option>
               <option value="Launch">Launch Site — One-page ($700)</option>
@@ -124,12 +133,13 @@
               <option value="Heavy">Heavy Site — 5 pages, custom ($2,000)</option>
               <option value="Visual sales">Visual sales — logo, animation, video, cards</option>
               <option value="Software">Software / App development</option>
-              <option value="AI">AI Solutions</option>
+              <option value="AI consulting">AI consulting — company operations</option>
+              <option value="Hosting">Website hosting setup</option>
               <option value="Not sure">Not sure yet — help me choose</option>
             </select>
           </label>
           <label>Message
-            <textarea name="message" required rows="5" placeholder="What needs to close?"></textarea>
+            <textarea name="message" required rows="5" placeholder="What needs to get done?"></textarea>
           </label>
           <button class="btn btn-primary" type="submit">Send Message</button>
         </form>
@@ -146,10 +156,10 @@
     <div class="wrap footer-grid">
       <div>
         <a class="footer-brand" href="index.html">
-          <img src="assets/brand/shield-mark.png" width="44" height="44" alt="" decoding="async">
+          <img src="assets/brand/shield-mark.png" width="48" height="48" alt="" decoding="async">
           <div>
             <strong>Webb Spinner Visions</strong>
-            <p>Nashville studio. Serving nationwide.</p>
+            <p>Nashville studio. Websites, film, and AI consulting. Nationwide.</p>
           </div>
         </a>
         <div class="socials">
@@ -160,25 +170,26 @@
         </div>
       </div>
       <div class="footer-col">
-        <h3>Studio</h3>
-          <a href="index.html">Home</a>
-          <a href="play.html">Play</a>
+        <h2>Studio</h2>
           <a href="work.html">Work</a>
           <a href="websites.html">Websites</a>
-          <a href="services.html">Services</a>
+          <a href="video.html">Video</a>
+          <a href="ai.html">AI consulting</a>
+          <a href="about.html">About</a>
       </div>
       <div class="footer-col">
-        <h3>More</h3>
-          <a href="ai.html">AI</a>
-          <a href="films.html">Films</a>
+        <h2>More</h2>
+          <a href="logo.html">Logo & animation</a>
+          <a href="hosting.html">Hosting setup</a>
+          <a href="play.html">Play</a>
+          <a href="services.html">Services</a>
           <a href="marketing.html">Marketing</a>
-          <a href="about.html">About</a>
           <a href="contact.html">Contact</a>
         <a href="mailto:webbspinnervisions@gmail.com">webbspinnervisions@gmail.com</a>
       </div>
     </div>
     <div class="wrap footer-bottom">
-      <p>Websites you own. Built to convert. Hosted by you.</p>
+      <p>You own the site, the film, and the tool.</p>
       <p>&copy; <span data-year>2026</span> Webb Spinner Visions. All rights reserved.</p>
     </div>
   </footer>

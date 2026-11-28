@@ -3,26 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Work | Live sites by Webb Spinner Visions</title>
-  <meta name="description" content="Live client work: One World Steel, Barn Central, Bottom View Farm, and Roux's Creole Cafe (preview). Real screenshots of live pages, not mocks.">
+  <title>Website Samples | Webb Spinner Visions</title>
+  <meta name="description" content="Live website samples by Webb Spinner Visions: One World Steel, Barn Central, Bottom View Farm, and Roux's Creole Cafe (preview).">
+  <meta name="theme-color" content="#070708">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://webbspinnervisions.net/work.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Work | Live sites by Webb Spinner Visions">
-  <meta property="og:description" content="Live client work: One World Steel, Barn Central, Bottom View Farm, and Roux's Creole Cafe (preview). Real screenshots of live pages, not mocks.">
+  <meta property="og:site_name" content="Webb Spinner Visions">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Website Samples | Webb Spinner Visions">
+  <meta property="og:description" content="Live website samples by Webb Spinner Visions: One World Steel, Barn Central, Bottom View Farm, and Roux's Creole Cafe (preview).">
   <meta property="og:url" content="https://webbspinnervisions.net/work.html">
   <meta property="og:image" content="https://webbspinnervisions.net/assets/work/oneworldsteel-home.jpg">
+  <meta property="og:image:alt" content="One World Steel homepage, a Webb Spinner Visions website sample">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@Webb__X">
-  <meta name="twitter:title" content="Work | Live sites by Webb Spinner Visions">
-  <meta name="twitter:description" content="Live client work: One World Steel, Barn Central, Bottom View Farm, and Roux's Creole Cafe (preview). Real screenshots of live pages, not mocks.">
+  <meta name="twitter:title" content="Website Samples | Webb Spinner Visions">
+  <meta name="twitter:description" content="Live website samples by Webb Spinner Visions: One World Steel, Barn Central, Bottom View Farm, and Roux's Creole Cafe (preview).">
+  <meta name="twitter:image" content="https://webbspinnervisions.net/assets/work/oneworldsteel-home.jpg">
+  <meta name="twitter:image:alt" content="One World Steel homepage, a Webb Spinner Visions website sample">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+  <link rel="preload" href="assets/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/site.css">
+  <script>
+    try {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches || sessionStorage.getItem("wsv-intro") === "seen")
+        document.documentElement.classList.add("intro-done");
+    } catch (e) {}
+  </script>
   
 </head>
 <body>
@@ -35,14 +46,10 @@
         <span class="brand-text"><strong>WEBB SPINNER</strong><span>Visions</span></span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-          <a href="index.html">Home</a>
-          <a href="play.html">Play</a>
-          <a href="work.html" class="is-active">Work</a>
+          <a href="work.html" class="is-active" aria-current="page">Work</a>
           <a href="websites.html">Websites</a>
-          <a href="services.html">Services</a>
-          <a href="ai.html">AI</a>
-          <a href="films.html">Films</a>
-          <a href="marketing.html">Marketing</a>
+          <a href="video.html">Video</a>
+          <a href="ai.html">AI consulting</a>
           <a href="about.html">About</a>
           <a class="btn btn-primary nav-cta" href="contact.html">Contact Us</a>
       </nav>
@@ -53,27 +60,33 @@
     </div>
   </header>
   <nav class="drawer" id="drawer" hidden aria-label="Mobile">
-        <a href="index.html">Home</a>
-        <a href="play.html">Play</a>
-        <a href="work.html" class="is-active">Work</a>
+        <a href="work.html" class="is-active" aria-current="page">Work</a>
         <a href="websites.html">Websites</a>
-        <a href="services.html">Services</a>
-        <a href="ai.html">AI</a>
-        <a href="films.html">Films</a>
-        <a href="marketing.html">Marketing</a>
+        <a href="video.html">Video</a>
+        <a href="ai.html">AI consulting</a>
         <a href="about.html">About</a>
+        <a href="logo.html">Logo & animation</a>
+        <a href="hosting.html">Hosting setup</a>
+        <a href="play.html">Play</a>
+        <a href="services.html">Services</a>
+        <a href="marketing.html">Marketing</a>
+        <a href="contact.html">Contact</a>
         <a class="btn btn-primary" href="contact.html">Contact Us</a>
   </nav>
   <main id="main">
     
     <header class="page-hero">
       <div class="wrap">
-        <p class="eyebrow">Work</p>
+        <p class="eyebrow">Work · Website samples</p>
         <h1 class="display metal">Live sites. Real owners.</h1>
-        <p class="lede">Four sites in the wild. Screenshots of the live pages — not gray boxes, not concept art. Click any card.</p>
+        <p class="lede">Website samples from the studio. Screenshots of pages that are online. These are Grow / custom jobs, not the $700 Launch tier. Open any card.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="websites.html">Website builds</a>
+          <a class="btn btn-ghost" href="contact.html">Contact Us</a>
+        </div>
       </div>
     </header>
-    <section class="section">
+    <section class="section" aria-label="Website samples">
       <div class="wrap">
         <div class="work-grid">
         <a class="work-card" href="https://oneworldsteel.com" target="_blank" rel="noopener noreferrer">
@@ -130,9 +143,9 @@
       <div class="wrap split">
         <div>
           <p class="eyebrow">One World Steel · 3D designer</p>
-          <h2>Industrial software on a brochure site.</h2>
-          <p class="lede">The homepage sells the building. The designer lets a buyer set size, doors, and color, then send it for a quote. That is a close path — not a gallery.</p>
-          <p><a class="btn btn-ghost" href="https://oneworldsteel.com/designer.html" target="_blank" rel="noopener noreferrer">Open the 3D designer</a></p>
+          <h2>A quote path, not a gallery.</h2>
+          <p class="lede">The homepage sells the building. The designer lets a buyer set size, doors, and color, then send it for a quote.</p>
+          <p class="btn-row"><a class="btn btn-ghost" href="https://oneworldsteel.com/designer.html" target="_blank" rel="noopener noreferrer">Open the 3D designer</a></p>
         </div>
         <a class="work-card" href="https://oneworldsteel.com/designer.html" target="_blank" rel="noopener noreferrer">
           <div class="browser">
@@ -150,7 +163,7 @@
     </section>
     <section class="section">
       <div class="wrap cta-band">
-        <p>Need a storefront that works this hard? Launch $700, Grow $1,250, Heavy $2,000 — you own it. These live sites are Grow / custom work, not the $700 Launch tier.</p>
+        <p>Need a storefront on this scale? Launch $700, Grow $1,250, Heavy $2,000 — you own it and you host it.</p>
         <a class="btn btn-primary" href="contact.html">Contact Us</a>
       </div>
     </section>
@@ -161,10 +174,10 @@
     <div class="wrap footer-grid">
       <div>
         <a class="footer-brand" href="index.html">
-          <img src="assets/brand/shield-mark.png" width="44" height="44" alt="" decoding="async">
+          <img src="assets/brand/shield-mark.png" width="48" height="48" alt="" decoding="async">
           <div>
             <strong>Webb Spinner Visions</strong>
-            <p>Nashville studio. Serving nationwide.</p>
+            <p>Nashville studio. Websites, film, and AI consulting. Nationwide.</p>
           </div>
         </a>
         <div class="socials">
@@ -175,25 +188,26 @@
         </div>
       </div>
       <div class="footer-col">
-        <h3>Studio</h3>
-          <a href="index.html">Home</a>
-          <a href="play.html">Play</a>
+        <h2>Studio</h2>
           <a href="work.html">Work</a>
           <a href="websites.html">Websites</a>
-          <a href="services.html">Services</a>
+          <a href="video.html">Video</a>
+          <a href="ai.html">AI consulting</a>
+          <a href="about.html">About</a>
       </div>
       <div class="footer-col">
-        <h3>More</h3>
-          <a href="ai.html">AI</a>
-          <a href="films.html">Films</a>
+        <h2>More</h2>
+          <a href="logo.html">Logo & animation</a>
+          <a href="hosting.html">Hosting setup</a>
+          <a href="play.html">Play</a>
+          <a href="services.html">Services</a>
           <a href="marketing.html">Marketing</a>
-          <a href="about.html">About</a>
           <a href="contact.html">Contact</a>
         <a href="mailto:webbspinnervisions@gmail.com">webbspinnervisions@gmail.com</a>
       </div>
     </div>
     <div class="wrap footer-bottom">
-      <p>Websites you own. Built to convert. Hosted by you.</p>
+      <p>You own the site, the film, and the tool.</p>
       <p>&copy; <span data-year>2026</span> Webb Spinner Visions. All rights reserved.</p>
     </div>
   </footer>

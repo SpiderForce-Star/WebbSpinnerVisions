@@ -53,13 +53,15 @@ def check_page(page, label, expect_video=False, mobile=False):
     if mobile:
         if page.locator(".menu-btn").count() == 0:
             ISSUES.append(f"{label}: missing hamburger")
-        play = page.locator('.drawer a[href="play.html"]')
-        if play.count() == 0:
+        if page.locator('.drawer a[href="play.html"]').count() == 0:
             ISSUES.append(f"{label}: Play missing from drawer")
+        if page.locator('.drawer a[href="ai.html"]').count() == 0:
+            ISSUES.append(f"{label}: AI consulting missing from drawer")
     else:
-        play = page.locator('.nav-links a[href="play.html"]')
-        if play.count() == 0:
-            ISSUES.append(f"{label}: Play missing from desktop nav")
+        if page.locator('.nav-links a[href="ai.html"]').count() == 0:
+            ISSUES.append(f"{label}: AI consulting missing from desktop nav")
+        if page.locator('.nav-links a[href="video.html"]').count() == 0:
+            ISSUES.append(f"{label}: Video missing from desktop nav")
 
     page.screenshot(path=str(OUT / f"{label}.png"), full_page=False)
 
@@ -69,10 +71,21 @@ def main():
         browser = p.chromium.launch(channel="chrome", headless=True)
 
         desk = browser.new_context(viewport={"width": 1440, "height": 900}, device_scale_factor=1)
+        desk.add_init_script("try{sessionStorage.setItem('wsv-intro','seen')}catch(e){}")
         d = desk.new_page()
         d.goto(f"{BASE}/index.html", wait_until="networkidle", timeout=30000)
         d.wait_for_timeout(1500)
         check_page(d, "home-desktop", expect_video=True, mobile=False)
+        if d.locator(".work-card").count() or d.locator(".film-card").count():
+            ISSUES.append("home still shows website or video samples")
+        for href in ("websites.html", "video.html", "ai.html", "logo.html", "hosting.html", "work.html", "contact.html"):
+            if d.locator(f'main a[href="{href}"]').count() == 0:
+                ISSUES.append(f"home main missing link {href}")
+        home_text = d.locator("main").inner_text()
+        if "Ascent" in home_text or "Ascent" in d.content():
+            ISSUES.append("Ascent named on the homepage")
+        if "stampssteel" in d.content().lower():
+            ISSUES.append("stampssteel on home")
 
         for path, name in [
             ("/work.html", "work-desktop"),
@@ -80,10 +93,12 @@ def main():
             ("/play.html", "play-desktop"),
             ("/contact.html", "contact-desktop"),
             ("/ai.html", "ai-desktop"),
-            ("/films.html", "films-desktop"),
+            ("/video.html", "video-desktop"),
             ("/about.html", "about-desktop"),
             ("/services.html", "services-desktop"),
             ("/marketing.html", "marketing-desktop"),
+            ("/logo.html", "logo-desktop"),
+            ("/hosting.html", "hosting-desktop"),
         ]:
             d.goto(BASE + path, wait_until="domcontentloaded", timeout=30000)
             d.wait_for_timeout(600)
@@ -101,13 +116,80 @@ def main():
                 ISSUES.append(f"missing form field {f}")
         opts = d.locator("#package option").all_text_contents()
         joined = " | ".join(opts)
-        for need in ("Heavy Site", "Visual sales", "$2,000", "$1,250"):
+        for need in ("Heavy Site", "Visual sales", "$2,000", "$1,250", "AI consulting"):
             if need not in joined:
                 ISSUES.append(f"interest dropdown missing {need!r}")
+        d.goto(f"{BASE}/ai.html", wait_until="domcontentloaded")
+        ai_text = d.locator("main").inner_text()
+        for word in ("Discovery", "Pilot", "Rollout", "Workflow automation", "Cost tracking", "Document handling"):
+            if word not in ai_text:
+                ISSUES.append(f"ai page missing {word!r}")
+        if "Ascent" in ai_text or "restaurant" in ai_text.lower():
+            ISSUES.append("ai page names a client or a restaurant")
+        d.goto(f"{BASE}/films.html", wait_until="domcontentloaded")
+        d.wait_for_timeout(400)
+        if not d.url.endswith("video.html"):
+            ISSUES.append(f"films.html did not redirect, url={d.url}")
         if "Promo" in joined or "from $1,000" in joined or "$600" in joined or "$1,750" in joined:
             ISSUES.append(f"stale package option: {joined}")
 
         desk.close()
+
+        intro = browser.new_context(viewport={"width": 1440, "height": 900}, device_scale_factor=1)
+        ip = intro.new_page()
+        ip.goto(f"{BASE}/index.html", wait_until="domcontentloaded", timeout=30000)
+        ip.locator("#intro-service.is-on").wait_for(timeout=8000)
+        service = ip.locator("#intro-service").inner_text().strip()
+        if service not in (
+            "AI Consulting for Company Operations",
+            "Logo Design & Animation",
+            "Promotional Videos",
+            "Website Design & Development",
+            "Website Hosting Setup (your own hosting)",
+        ):
+            ISSUES.append(f"intro service overlay missing, got {service!r}")
+        for sel in ("#intro-enter", "#intro-skip", "#intro-mute"):
+            if ip.locator(sel).count() == 0:
+                ISSUES.append(f"intro missing {sel}")
+        attrs = ip.locator("#intro-video").evaluate(
+            """(v) => ({
+              muted: v.muted,
+              playsInline: v.playsInline,
+              loop: v.loop,
+              cover: getComputedStyle(v).objectFit
+            })"""
+        )
+        if not attrs["muted"] or not attrs["playsInline"] or attrs["cover"] != "cover":
+            ISSUES.append(f"intro video attrs {attrs}")
+        ip.locator("#intro-enter").click()
+        ip.wait_for_timeout(400)
+        after = ip.locator("#intro-video").evaluate("(v) => ({ loop: v.loop, hiddenEnter: document.getElementById('intro-enter').hidden })")
+        if after["loop"] or not after["hiddenEnter"]:
+            ISSUES.append(f"enter did not start the sounded play {after}")
+        ip.locator("#intro-skip").click()
+        ip.wait_for_timeout(1000)
+        if not ip.evaluate("() => document.documentElement.classList.contains('intro-done')"):
+            ISSUES.append("skip did not finish the intro")
+        if ip.evaluate("() => sessionStorage.getItem('wsv-intro')") != "seen":
+            ISSUES.append("intro was not stored for the session")
+        ip.reload(wait_until="domcontentloaded")
+        ip.wait_for_timeout(400)
+        if ip.locator("#intro").evaluate("el => getComputedStyle(el).display") != "none":
+            ISSUES.append("repeat view in the session still shows the intro")
+        intro.close()
+
+        reduced = browser.new_context(
+            viewport={"width": 390, "height": 844},
+            reduced_motion="reduce",
+        )
+        rp = reduced.new_page()
+        rp.goto(f"{BASE}/index.html", wait_until="domcontentloaded")
+        rp.wait_for_timeout(400)
+        if rp.locator("#intro").evaluate("el => getComputedStyle(el).display") != "none":
+            ISSUES.append("reduced motion still shows the intro")
+        if rp.locator(".hero-poster").count() == 0:
+            ISSUES.append("reduced motion homepage is missing the poster")
+        reduced.close()
 
         mob = browser.new_context(
             viewport={"width": 390, "height": 844},
@@ -115,6 +197,7 @@ def main():
             is_mobile=True,
             has_touch=True,
         )
+        mob.add_init_script("try{sessionStorage.setItem('wsv-intro','seen')}catch(e){}")
         m = mob.new_page()
         m.goto(f"{BASE}/index.html", wait_until="networkidle", timeout=30000)
         m.wait_for_timeout(1500)
@@ -133,6 +216,15 @@ def main():
         m.goto(f"{BASE}/websites.html", wait_until="domcontentloaded")
         m.wait_for_timeout(700)
         check_page(m, "websites-mobile", expect_video=False, mobile=True)
+        m.goto(f"{BASE}/ai.html", wait_until="domcontentloaded")
+        m.wait_for_timeout(500)
+        check_page(m, "ai-mobile", expect_video=False, mobile=True)
+        m.goto(f"{BASE}/logo.html", wait_until="domcontentloaded")
+        m.wait_for_timeout(400)
+        check_page(m, "logo-mobile", expect_video=False, mobile=True)
+        m.goto(f"{BASE}/hosting.html", wait_until="domcontentloaded")
+        m.wait_for_timeout(400)
+        check_page(m, "hosting-mobile", expect_video=False, mobile=True)
         mob.close()
         browser.close()
 

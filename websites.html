@@ -4,25 +4,36 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Website Builds | Launch $700 · Grow $1,250 · Heavy $2,000</title>
-  <meta name="description" content="Websites you own and host yourself. Launch one-page $700 with a photo hero. Grow $1,250 with animated hero, 2–3 pages. Heavy $2,000, five custom pages. Nashville studio.">
+  <meta name="description" content="Websites you own and host yourself. Launch one-page $700 with a photo hero. Grow $1,250, animated hero, 2–3 pages. Heavy $2,000, five custom pages. Nashville studio.">
+  <meta name="theme-color" content="#070708">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://webbspinnervisions.net/websites.html">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Webb Spinner Visions">
+  <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Website Builds | Launch $700 · Grow $1,250 · Heavy $2,000">
-  <meta property="og:description" content="Websites you own and host yourself. Launch one-page $700 with a photo hero. Grow $1,250 with animated hero, 2–3 pages. Heavy $2,000, five custom pages. Nashville studio.">
+  <meta property="og:description" content="Websites you own and host yourself. Launch one-page $700 with a photo hero. Grow $1,250, animated hero, 2–3 pages. Heavy $2,000, five custom pages. Nashville studio.">
   <meta property="og:url" content="https://webbspinnervisions.net/websites.html">
-  <meta property="og:image" content="https://webbspinnervisions.net/assets/brand/shield-mark.png">
+  <meta property="og:image" content="https://webbspinnervisions.net/assets/work/barncentral-home.jpg">
+  <meta property="og:image:alt" content="Barn Central homepage, a Webb Spinner Visions website">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@Webb__X">
   <meta name="twitter:title" content="Website Builds | Launch $700 · Grow $1,250 · Heavy $2,000">
-  <meta name="twitter:description" content="Websites you own and host yourself. Launch one-page $700 with a photo hero. Grow $1,250 with animated hero, 2–3 pages. Heavy $2,000, five custom pages. Nashville studio.">
+  <meta name="twitter:description" content="Websites you own and host yourself. Launch one-page $700 with a photo hero. Grow $1,250, animated hero, 2–3 pages. Heavy $2,000, five custom pages. Nashville studio.">
+  <meta name="twitter:image" content="https://webbspinnervisions.net/assets/work/barncentral-home.jpg">
+  <meta name="twitter:image:alt" content="Barn Central homepage, a Webb Spinner Visions website">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+  <link rel="preload" href="assets/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/site.css">
+  <script>
+    try {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches || sessionStorage.getItem("wsv-intro") === "seen")
+        document.documentElement.classList.add("intro-done");
+    } catch (e) {}
+  </script>
   
 </head>
 <body>
@@ -35,14 +46,10 @@
         <span class="brand-text"><strong>WEBB SPINNER</strong><span>Visions</span></span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-          <a href="index.html">Home</a>
-          <a href="play.html">Play</a>
           <a href="work.html">Work</a>
-          <a href="websites.html" class="is-active">Websites</a>
-          <a href="services.html">Services</a>
-          <a href="ai.html">AI</a>
-          <a href="films.html">Films</a>
-          <a href="marketing.html">Marketing</a>
+          <a href="websites.html" class="is-active" aria-current="page">Websites</a>
+          <a href="video.html">Video</a>
+          <a href="ai.html">AI consulting</a>
           <a href="about.html">About</a>
           <a class="btn btn-primary nav-cta" href="contact.html">Contact Us</a>
       </nav>
@@ -53,15 +60,17 @@
     </div>
   </header>
   <nav class="drawer" id="drawer" hidden aria-label="Mobile">
-        <a href="index.html">Home</a>
-        <a href="play.html">Play</a>
         <a href="work.html">Work</a>
-        <a href="websites.html" class="is-active">Websites</a>
-        <a href="services.html">Services</a>
-        <a href="ai.html">AI</a>
-        <a href="films.html">Films</a>
-        <a href="marketing.html">Marketing</a>
+        <a href="websites.html" class="is-active" aria-current="page">Websites</a>
+        <a href="video.html">Video</a>
+        <a href="ai.html">AI consulting</a>
         <a href="about.html">About</a>
+        <a href="logo.html">Logo & animation</a>
+        <a href="hosting.html">Hosting setup</a>
+        <a href="play.html">Play</a>
+        <a href="services.html">Services</a>
+        <a href="marketing.html">Marketing</a>
+        <a href="contact.html">Contact</a>
         <a class="btn btn-primary" href="contact.html">Contact Us</a>
   </nav>
   <main id="main">
@@ -70,10 +79,10 @@
       <div class="wrap">
         <p class="eyebrow">Websites</p>
         <h1 class="display metal">You own it. You host it.</h1>
-        <p class="lede">Launch $700 · Grow $1,250 · Heavy $2,000. Photo hero on Launch. Animated hero on Grow and Heavy. We are not a monthly hostage host.</p>
-        <div class="btn-row" style="margin-top:1.2rem">
+        <p class="lede">Launch $700 · Grow $1,250 · Heavy $2,000. Photo hero on Launch. Animated hero on Grow and Heavy. Live samples are on the <a href="work.html">work page</a>.</p>
+        <div class="btn-row">
           <a class="btn btn-primary" href="contact.html?package=launch" data-package="launch">Contact Us</a>
-          <a class="btn btn-ghost" href="work.html">See live work</a>
+          <a class="btn btn-ghost" href="work.html">Website samples</a>
         </div>
       </div>
     </header>
@@ -82,10 +91,10 @@
         
         <div class="pkg-grid">
           <article class="pkg pkg-featured">
-            <span class="badge">Most Popular</span>
+            <span class="badge">One page</span>
             <h3>Launch Site</h3>
             <p class="price">$700 <span>deposit $150</span></p>
-            <p>A simple professional one-page. Looks like a real business, not a template farm. Fast. Clean. Converts.</p>
+            <p>A simple professional one-page. Looks like a real business. Fast. Clean. Built to get the call.</p>
             <ul>
               <li>Hero: professional still or slow-rotating social photos — no animated film at this tier</li>
               <li>One-page layout, up to 12 social photos</li>
@@ -142,8 +151,8 @@
           <li><strong>Deposits start the work.</strong> We do not begin on a handshake.</li>
         </ul>
         <div class="not-box">
-          <h3>What Launch is not</h3>
-          <p>Launch is not an animated hero film. It is not 2–3 pages. It is not a five-page custom storefront. It is a professional one-page with a still or slow-rotating social photos — the standard-profile launch. If you have something to show and need it to close, that is Grow. If you need the full storefront, that is Heavy.</p>
+          <h3>What Launch is</h3>
+          <p>Launch is a professional one-page with a still or slow-rotating social photos. It is a standard-profile launch. Grow is the step when you have more to show. Heavy is the five-page storefront.</p>
         </div>
       </div>
     </section>
@@ -162,7 +171,7 @@
           </article>
           <article class="card">
             <h3>Logo animation</h3>
-            <p>The motion lockup for site heroes and social pins.</p>
+            <p>The motion lockup for site heroes and social pins. Samples of studio motion are on the <a href="video.html">video page</a>.</p>
           </article>
           <article class="card">
             <h3>Sales promotion videos</h3>
@@ -174,12 +183,12 @@
           </article>
           <article class="card">
             <h3>Visual sales assistance</h3>
-            <p>One-sheets, quote leave-behinds, social stills, presentation decks, before/after boards. The collateral that gets the meeting and helps close it.</p>
+            <p>One-sheets, quote leave-behinds, social stills, presentation decks, before/after boards.</p>
           </article>
           <article class="card">
             <h3>Tell us what you sell</h3>
             <p>We quote after we see it. Available with a website or after a meeting.</p>
-            <p style="margin-top:0.85rem"><a class="btn btn-primary" href="contact.html?package=visual" data-package="visual">Tell us what you sell</a></p>
+            <p><a class="btn btn-primary" href="contact.html?package=visual" data-package="visual">Tell us what you sell</a></p>
           </article>
         </div>
       </div>
@@ -194,15 +203,15 @@
         <ol class="host-steps">
           <li>
             <h3>Purchase your domain</h3>
-            <p>Register the business name — typically .com; add .net if you want protection. Many registrars offer first-year deals. Secure close spellings so copycats cannot grab lookalikes.</p>
+            <p>Register the business name — typically .com; add .net if you want protection. Secure close spellings so lookalikes are harder to grab.</p>
           </li>
           <li>
             <h3>Set up matching email</h3>
-            <p>Customers trust you@yourdomain.com. We guide domain email (or hybrid with Gmail for large attachments). The contact form still delivers to the inbox you use every day.</p>
+            <p>Customers trust you@yourdomain.com. We guide domain email, or a hybrid with Gmail for large attachments. The contact form still delivers to the inbox you use every day.</p>
           </li>
           <li>
             <h3>Host on your own account</h3>
-            <p>GitHub Pages, Netlify, Cloudflare Pages, or similar — accounts in your name. Optional paid hosts work if you prefer. You are not renting a locked platform from us.</p>
+            <p>GitHub Pages, Netlify, Cloudflare Pages, or similar — accounts in your name. Optional paid hosts work if you prefer.</p>
           </li>
           <li>
             <h3>Share a layout you like</h3>
@@ -214,8 +223,8 @@
           </li>
         </ol>
         <div class="card" style="margin-top:1.5rem">
-          <h3>What is not included</h3>
-          <p>Domain registration (you pay the registrar). Optional paid hosting beyond free tiers. Logo design, logo animation, sales film, and business cards — those are visual sales, quoted after a meeting. Pages beyond the package count without a new scope.</p>
+          <h3>What is separate</h3>
+          <p>Domain registration (you pay the registrar). Optional paid hosting beyond free tiers. Logo design, logo animation, sales film, and business cards — visual sales, quoted after a meeting. Pages beyond the package count need a new scope. AI consulting is its own engagement.</p>
         </div>
       </div>
     </section>
@@ -231,7 +240,7 @@
           <input type="hidden" name="_captcha" value="false">
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_next" value="https://webbspinnervisions.net/websites.html?sent=true#contact">
-          <input class="honey" type="text" name="_honey" tabindex="-1" autocomplete="off">
+          <input class="honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label>Name
             <input type="text" name="name" required autocomplete="name" placeholder="Your name">
           </label>
@@ -244,7 +253,7 @@
           <label>Website or socials
             <input type="text" name="website_or_socials" placeholder="Site, Facebook, Instagram, X…">
           </label>
-          <label>Package interest
+          <label>What you need
             <select id="package" name="package">
               <option value="">Select interest…</option>
               <option value="Launch">Launch Site — One-page ($700)</option>
@@ -252,12 +261,13 @@
               <option value="Heavy">Heavy Site — 5 pages, custom ($2,000)</option>
               <option value="Visual sales">Visual sales — logo, animation, video, cards</option>
               <option value="Software">Software / App development</option>
-              <option value="AI">AI Solutions</option>
+              <option value="AI consulting">AI consulting — company operations</option>
+              <option value="Hosting">Website hosting setup</option>
               <option value="Not sure">Not sure yet — help me choose</option>
             </select>
           </label>
           <label>Message
-            <textarea name="message" required rows="5" placeholder="What needs to close?"></textarea>
+            <textarea name="message" required rows="5" placeholder="What needs to get done?"></textarea>
           </label>
           <button class="btn btn-primary" type="submit">Send Message</button>
         </form>
@@ -274,10 +284,10 @@
     <div class="wrap footer-grid">
       <div>
         <a class="footer-brand" href="index.html">
-          <img src="assets/brand/shield-mark.png" width="44" height="44" alt="" decoding="async">
+          <img src="assets/brand/shield-mark.png" width="48" height="48" alt="" decoding="async">
           <div>
             <strong>Webb Spinner Visions</strong>
-            <p>Nashville studio. Serving nationwide.</p>
+            <p>Nashville studio. Websites, film, and AI consulting. Nationwide.</p>
           </div>
         </a>
         <div class="socials">
@@ -288,25 +298,26 @@
         </div>
       </div>
       <div class="footer-col">
-        <h3>Studio</h3>
-          <a href="index.html">Home</a>
-          <a href="play.html">Play</a>
+        <h2>Studio</h2>
           <a href="work.html">Work</a>
           <a href="websites.html">Websites</a>
-          <a href="services.html">Services</a>
+          <a href="video.html">Video</a>
+          <a href="ai.html">AI consulting</a>
+          <a href="about.html">About</a>
       </div>
       <div class="footer-col">
-        <h3>More</h3>
-          <a href="ai.html">AI</a>
-          <a href="films.html">Films</a>
+        <h2>More</h2>
+          <a href="logo.html">Logo & animation</a>
+          <a href="hosting.html">Hosting setup</a>
+          <a href="play.html">Play</a>
+          <a href="services.html">Services</a>
           <a href="marketing.html">Marketing</a>
-          <a href="about.html">About</a>
           <a href="contact.html">Contact</a>
         <a href="mailto:webbspinnervisions@gmail.com">webbspinnervisions@gmail.com</a>
       </div>
     </div>
     <div class="wrap footer-bottom">
-      <p>Websites you own. Built to convert. Hosted by you.</p>
+      <p>You own the site, the film, and the tool.</p>
       <p>&copy; <span data-year>2026</span> Webb Spinner Visions. All rights reserved.</p>
     </div>
   </footer>
