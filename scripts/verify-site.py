@@ -171,7 +171,8 @@ def main():
         portrait = pp.locator("#intro-video").evaluate(
             """(v) => ({
               fit: getComputedStyle(v).objectFit,
-              back: getComputedStyle(document.getElementById('intro-video-back')).display,
+              bars: getComputedStyle(document.getElementById('intro-bars')).display,
+              videos: document.querySelectorAll('#intro video').length,
               help: document.querySelector('.intro-help').innerText.trim(),
               actionsTop: document.querySelector('.intro-actions').getBoundingClientRect().top,
               videoBottom: (window.innerHeight + Math.min(window.innerHeight, window.innerWidth * 9 / 16)) / 2
@@ -179,8 +180,10 @@ def main():
         )
         if portrait["fit"] != "contain":
             ISSUES.append(f"portrait intro fit {portrait['fit']}")
-        if portrait["back"] == "none":
-            ISSUES.append("portrait backdrop video is hidden")
+        if portrait["bars"] == "none":
+            ISSUES.append("portrait still backdrop is hidden")
+        if portrait["videos"] != 1:
+            ISSUES.append(f"portrait intro decodes {portrait['videos']} videos")
         if "Tap Enter for sound" not in portrait["help"]:
             ISSUES.append(f"portrait helper copy {portrait['help']!r}")
         if portrait["actionsTop"] < portrait["videoBottom"] - 4:

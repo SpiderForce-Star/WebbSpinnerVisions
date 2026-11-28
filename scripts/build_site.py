@@ -510,8 +510,8 @@ WORK_CARDS = (
 def intro_html() -> str:
     return """
   <div id="intro" class="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title" aria-describedby="intro-help">
-    <video id="intro-video-back" class="intro-video-back" muted loop playsinline webkit-playsinline preload="auto" poster="assets/hero-poster.jpg" data-src="videos/wsv-world-video.mp4?v=20261126" aria-hidden="true" tabindex="-1"></video>
-    <video id="intro-video" class="intro-video" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/hero-poster.jpg" data-src="videos/wsv-world-video.mp4?v=20261126" aria-label="Webb Spinner Visions studio film"></video>
+    <img id="intro-bars" class="intro-bars" src="assets/intro-bars.webp" alt="" width="1280" height="720" decoding="async">
+    <video id="intro-video" class="intro-video" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="assets/film-poster.jpg" data-src="videos/wsv-world-video.mp4?v=20261128" aria-label="Webb Spinner Visions studio film"></video>
     <div class="intro-shade" aria-hidden="true"></div>
     <div class="intro-ui">
       <p id="intro-title" class="intro-kicker">Webb Spinner Visions</p>
@@ -551,9 +551,9 @@ def home() -> None:
           <p class="hero-note">Launch $700 · Grow $1,250 · Heavy $2,000. AI consulting is scoped after discovery. The film in the frame is studio work.</p>
         </div>
         <div class="hero-media">
-          <img class="hero-poster" src="assets/hero-poster.jpg" alt="" width="1104" height="816" decoding="async" fetchpriority="high">
-          <video id="hero-video" class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="assets/hero-poster.jpg" aria-label="Webb Spinner Visions cinematic brand film">
-            <source src="videos/wsv-world-video.mp4?v=20261126" type="video/mp4">
+          <img class="hero-poster" src="assets/film-poster.jpg" alt="" width="1280" height="720" decoding="async" fetchpriority="high">
+          <video id="hero-video" class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="none" poster="assets/film-poster.jpg" aria-label="Webb Spinner Visions cinematic brand film">
+            <source src="videos/wsv-world-video.mp4?v=20261128" type="video/mp4">
           </video>
           <button class="mute-btn" id="mute-btn" type="button" aria-label="Unmute film" aria-pressed="true">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3 3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4 9.91 6.09 12 8.18V4z"/></svg>
@@ -653,7 +653,7 @@ def home() -> None:
         description="Nashville studio. AI consulting for company operations, websites you own, logo and animation, and promotional video. Launch $700, Grow $1,250, Heavy $2,000.",
         active="index.html",
         body=body,
-        extra_head=ORG_JSON + '\n  <link rel="preload" as="image" href="assets/hero-poster.jpg" fetchpriority="high">',
+        extra_head=ORG_JSON + '\n  <link rel="preload" as="image" href="assets/film-poster.jpg" fetchpriority="high">',
         extra_end=intro_html(),
         og_image=f"{SITE}/assets/hero-poster.jpg",
         og_alt="Still from the Webb Spinner Visions studio film",
@@ -1260,7 +1260,7 @@ Studio site for [webbspinnervisions.net](https://webbspinnervisions.net) — Git
 
 Option A look: void black, chrome type, a single red filament, the spider web as structure. Static HTML, CSS, and JS. The homepage is advertising, with a full-screen studio-film intro on the first view of a session. Website samples live on `work.html`. Promotional videos live on `video.html`. Logo and animation live on `logo.html`. Hosting setup lives on `hosting.html`. AI consulting for company operations is `ai.html`. `services.html` and `marketing.html` redirect home. On a phone in portrait the intro shows the full film frame over a blurred copy of the same video.
 
-The homepage hero, and the intro, use `videos/wsv-world-video.mp4` (native MP4, no YouTube chrome).
+The homepage hero and the intro use `videos/wsv-world-video.mp4`, a fast-start H.264 file with AAC audio. On a phone in portrait the bars behind that frame are a still image, `assets/intro-bars.webp`, not a second video.
 
 ```
 python scripts/build_site.py

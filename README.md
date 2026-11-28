@@ -4,7 +4,7 @@ Studio site for [webbspinnervisions.net](https://webbspinnervisions.net) — Git
 
 Option A look: void black, chrome type, a single red filament, the spider web as structure. Static HTML, CSS, and JS. The homepage is advertising, with a full-screen studio-film intro on the first view of a session. Website samples live on `work.html`. Promotional videos live on `video.html`. Logo and animation live on `logo.html`. Hosting setup lives on `hosting.html`. AI consulting for company operations is `ai.html`. `services.html` and `marketing.html` redirect home. On a phone in portrait the intro shows the full film frame over a blurred copy of the same video.
 
-The homepage hero, and the intro, use `videos/wsv-world-video.mp4` (native MP4, no YouTube chrome).
+The homepage hero and the intro use `videos/wsv-world-video.mp4`, a fast-start H.264 file with AAC audio. On a phone in portrait the bars behind that frame are a still image, `assets/intro-bars.webp`, not a second video.
 
 ```
 python scripts/build_site.py
