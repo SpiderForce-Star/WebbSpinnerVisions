@@ -12,7 +12,10 @@
     visual: "Visual sales",
     promo: "Visual sales",
     software: "Software",
-    ai: "AI",
+    ai: "AI consulting",
+    AI: "AI consulting",
+    "AI Solutions": "AI consulting",
+    "AI consulting": "AI consulting",
     other: "Not sure",
   };
 
@@ -41,7 +44,7 @@
   }
 
   function initHero() {
-    const video = $(".hero-video");
+    const video = $("#hero-video") || $(".hero-video");
     const muteBtn = $(".mute-btn");
     if (!video) return;
 
@@ -199,7 +202,7 @@
     if (!sticky) return;
     const contact = $("#contact");
     const update = () => {
-      const past = window.scrollY > 500;
+      const past = window.scrollY > 900;
       let near = false;
       if (contact) {
         const r = contact.getBoundingClientRect();
