@@ -29,6 +29,7 @@
       drawer.classList.toggle("is-open", open);
       header?.classList.toggle("is-open", open);
       btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
       document.body.classList.toggle("menu-lock", open);
       drawer.hidden = !open;
     };
