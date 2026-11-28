@@ -22,9 +22,6 @@ MORE = [
     ("logo.html", "Logo & animation"),
     ("hosting.html", "Hosting setup"),
     ("play.html", "Play"),
-    ("services.html", "Services"),
-    ("marketing.html", "Marketing"),
-    ("contact.html", "Contact"),
 ]
 
 SOCIAL = [
@@ -279,81 +276,6 @@ def ownership_html() -> str:
         </ul>"""
 
 
-def visual_sales_html() -> str:
-    return """
-        <header class="section-head">
-          <p class="eyebrow">Visual sales</p>
-          <h2>Logo, motion, film, cards. Quoted to the job.</h2>
-          <p class="lede">Priced after a short meeting. Often bundled with a site package. Quoted to the job, not a guess from a menu.</p>
-        </header>
-        <div class="cap-grid">
-          <article class="card">
-            <h3>Logo design</h3>
-            <p>A mark that holds up on a truck door, a site header, and a business card.</p>
-          </article>
-          <article class="card">
-            <h3>Logo animation</h3>
-            <p>The motion lockup for site heroes and social pins. Samples of studio motion are on the <a href="video.html">video page</a>.</p>
-          </article>
-          <article class="card">
-            <h3>Sales promotion videos</h3>
-            <p>Stills to film. Social cuts, 30-second hooks, and longer sales pieces when the job needs them.</p>
-          </article>
-          <article class="card">
-            <h3>Business card development</h3>
-            <p>The card should match the site. Same type, same metal, same promise.</p>
-          </article>
-          <article class="card">
-            <h3>Visual sales assistance</h3>
-            <p>One-sheets, quote leave-behinds, social stills, presentation decks, before/after boards.</p>
-          </article>
-          <article class="card">
-            <h3>Tell us what you sell</h3>
-            <p>We quote after we see it. Available with a website or after a meeting.</p>
-            <p><a class="btn btn-primary" href="contact.html?package=visual" data-package="visual">Tell us what you sell</a></p>
-          </article>
-        </div>"""
-
-
-def business_dev_html() -> str:
-    return """
-        <header class="section-head">
-          <p class="eyebrow">Business development</p>
-          <h2 id="bd-heading">Get found. Look like you belong. Take the next job.</h2>
-          <p class="lede">Webb Spinner Visions builds the storefront and the sales tools around it so an owner can take the call, send the quote, and keep the customer.</p>
-        </header>
-        <ol class="bd-list">
-          <li>
-            <h3>Conversion storefront</h3>
-            <p>A site that asks for the job — quote, menu, booking, contact — with a next step a stranger can find.</p>
-          </li>
-          <li>
-            <h3>Ownership and self-hosting</h3>
-            <p>Domain, matching email, hosting on your accounts. You are not renting your name from us.</p>
-          </li>
-          <li>
-            <h3>Visual sales system</h3>
-            <p>Photo to film, logo to motion, card to site. One look across the truck, the phone, and the homepage.</p>
-          </li>
-          <li>
-            <h3>Sales path design</h3>
-            <p>How a stranger becomes an inquiry. Industrial quote in one day. Farm event calendar. Restaurant menu and hours. We lay out the path the business already uses to close.</p>
-          </li>
-          <li>
-            <h3>Offer packaging</h3>
-            <p>Launch / Grow / Heavy so the owner picks a real scope. Prices are $700, $1,250, and $2,000.</p>
-          </li>
-          <li>
-            <h3>AI consulting for company operations</h3>
-            <p>Workflows, reporting, cost tracking, document handling, internal assistants, and process automation. Discovery, a pilot, then rollout. Scoped after we see the job. No invented menu price.</p>
-          </li>
-          <li>
-            <h3>Close-the-sale craft</h3>
-            <p>Decades in structural steel estimating, value engineering, and design-build sales. The through-line is the same: the work has to close.</p>
-          </li>
-        </ol>"""
-
-
 def work_card(
     url: str,
     domain: str,
@@ -588,12 +510,13 @@ WORK_CARDS = (
 def intro_html() -> str:
     return """
   <div id="intro" class="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title" aria-describedby="intro-help">
+    <video id="intro-video-back" class="intro-video-back" muted loop playsinline webkit-playsinline preload="auto" poster="assets/hero-poster.jpg" data-src="videos/wsv-world-video.mp4?v=20261126" aria-hidden="true" tabindex="-1"></video>
     <video id="intro-video" class="intro-video" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/hero-poster.jpg" data-src="videos/wsv-world-video.mp4?v=20261126" aria-label="Webb Spinner Visions studio film"></video>
     <div class="intro-shade" aria-hidden="true"></div>
     <div class="intro-ui">
       <p id="intro-title" class="intro-kicker">Webb Spinner Visions</p>
       <p id="intro-service" class="intro-service" aria-live="polite"></p>
-      <p id="intro-help" class="intro-help">The film is silent until you enter. Enter plays it from the start with sound. Skip opens the studio.</p>
+      <p id="intro-help" class="intro-help"><span class="intro-help-wide">The film is silent until you enter. Enter plays it from the start with sound. Skip opens the studio.</span><span class="intro-help-narrow">Tap Enter for sound · Skip to the site</span></p>
       <div class="intro-actions">
         <button id="intro-enter" class="intro-enter" type="button">
           <span class="intro-enter-label">Enter</span>
@@ -668,7 +591,7 @@ def home() -> None:
           </article>
           <article class="promise">
             <h3>Website prices are published</h3>
-            <p>Launch $700. Grow $1,250. Heavy $2,000. Deposits start the work. Visual sales, software, and AI consulting are quoted after we see the job.</p>
+            <p>The three packages, and what is quoted instead, are on the <a href="websites.html">website page</a>. Deposits start the work.</p>
           </article>
           <article class="promise">
             <h3>Built to get the call</h3>
@@ -719,16 +642,15 @@ def home() -> None:
         <h2 id="close-heading" class="display metal">Tell us what has to close.</h2>
         <p class="lede">One path. Email <a href="mailto:webbspinnervisions@gmail.com">webbspinnervisions@gmail.com</a> or use the <a href="contact.html">contact page</a>. Website samples are on the <a href="work.html">work page</a>.</p>
         <div class="btn-row">
-          <a class="btn btn-primary" href="ai.html">AI consulting</a>
-          <a class="btn btn-ghost" href="contact.html">Contact Us</a>
+          <a class="btn btn-primary" href="contact.html">Contact Us</a>
         </div>
       </div>
     </section>
     """
     page(
         filename="index.html",
-        title="Webb Spinner Visions | Websites, film, and AI consulting",
-        description="Nashville studio. Websites you own and host yourself, brand film and animation, and AI consulting for companies. Launch $700, Grow $1,250, Heavy $2,000. Nationwide.",
+        title="Webb Spinner Visions | AI consulting, websites, and film",
+        description="Nashville studio. AI consulting for company operations, websites you own, logo and animation, and promotional video. Launch $700, Grow $1,250, Heavy $2,000.",
         active="index.html",
         body=body,
         extra_head=ORG_JSON + '\n  <link rel="preload" as="image" href="assets/hero-poster.jpg" fetchpriority="high">',
@@ -819,7 +741,6 @@ def work() -> None:
         <p class="lede">Website samples from the studio. Screenshots of pages that are online. These are Grow / custom jobs, not the $700 Launch tier. Open any card.</p>
         <div class="btn-row">
           <a class="btn btn-primary" href="websites.html">Website builds</a>
-          <a class="btn btn-ghost" href="contact.html">Contact Us</a>
         </div>
       </div>
     </header>
@@ -872,9 +793,9 @@ def websites() -> None:
     body = f"""
     <header class="page-hero">
       <div class="wrap">
-        <p class="eyebrow">Websites</p>
-        <h1 class="display metal">You own it. You host it.</h1>
-        <p class="lede">Launch $700 · Grow $1,250 · Heavy $2,000. Photo hero on Launch. Animated hero on Grow and Heavy. Live samples are on the <a href="work.html">work page</a>.</p>
+        <p class="eyebrow">Website design &amp; development</p>
+        <h1 class="display metal">Three packages. Published prices.</h1>
+        <p class="lede">Launch $700 · Grow $1,250 · Heavy $2,000. Photo hero on Launch. Animated hero on Grow and Heavy. Live samples are on the <a href="work.html">work page</a>. Hosting setup is on its <a href="hosting.html">own page</a>.</p>
         <div class="btn-row">
           <a class="btn btn-primary" href="contact.html?package=launch" data-package="launch">Contact Us</a>
           <a class="btn btn-ghost" href="work.html">Website samples</a>
@@ -892,136 +813,23 @@ def websites() -> None:
         </div>
       </div>
     </section>
-    <section class="section" id="visual">
-      <div class="wrap">
-        {visual_sales_html()}
-      </div>
-    </section>
-    <section class="section" id="hosting">
-      <div class="wrap-narrow">
-        <header class="section-head">
-          <p class="eyebrow">Self-host</p>
-          <h2>Five steps. Your accounts.</h2>
-          <p class="lede">Agencies often charge $25–$150+ a month to host a site you already paid to build. Self-host can cost $0–$20 after the domain. Setup is included with every website package.</p>
-        </header>
-        <ol class="host-steps">
-          <li>
-            <h3>Purchase your domain</h3>
-            <p>Register the business name — typically .com; add .net if you want protection. Secure close spellings so lookalikes are harder to grab.</p>
-          </li>
-          <li>
-            <h3>Set up matching email</h3>
-            <p>Customers trust you@yourdomain.com. We guide domain email, or a hybrid with Gmail for large attachments. The contact form still delivers to the inbox you use every day.</p>
-          </li>
-          <li>
-            <h3>Host on your own account</h3>
-            <p>GitHub Pages, Netlify, Cloudflare Pages, or similar — accounts in your name. Optional paid hosts work if you prefer.</p>
-          </li>
-          <li>
-            <h3>Share a layout you like</h3>
-            <p>Send a site you admire plus your social links. We lay out the path the business already uses to close. Launch: up to 12 social photos on one page. Grow: 2–3 pages. Heavy: 5 custom pages.</p>
-          </li>
-          <li>
-            <h3>Hero that matches the package</h3>
-            <p>Launch: a professional still or slow-rotating social photos. Grow and Heavy: an animated hero from your photos and logo — the same motion that pins on Facebook, Instagram, and X.</p>
-          </li>
-        </ol>
-        <div class="card" style="margin-top:1.5rem">
-          <h3>What is separate</h3>
-          <p>Domain registration (you pay the registrar). Optional paid hosting beyond free tiers. Logo design, logo animation, sales film, and business cards — visual sales, quoted after a meeting. Pages beyond the package count need a new scope. AI consulting is its own engagement.</p>
-        </div>
-      </div>
-    </section>
-    <section class="section" id="contact">
-      <div class="wrap-narrow">
-        <header class="section-head center">
-          <p class="eyebrow">Contact</p>
-          <h2>Pick Launch, Grow, or Heavy.</h2>
-        </header>
-        {form_html("websites.html", "WSV inquiry — Websites")}
+    <section class="section">
+      <div class="wrap cta-band">
+        <p>Logo and animation, promotional video, and hosting on your own accounts are separate pages. Each package above links to the contact form with that package selected.</p>
+        <a class="btn btn-ghost" href="hosting.html">Hosting setup</a>
       </div>
     </section>
     """
     page(
         filename="websites.html",
-        title="Website Builds | Launch $700 · Grow $1,250 · Heavy $2,000",
-        description="Websites you own and host yourself. Launch one-page $700 with a photo hero. Grow $1,250, animated hero, 2–3 pages. Heavy $2,000, five custom pages. Nashville studio.",
+        title="Website Design & Development | Launch $700 · Grow $1,250 · Heavy $2,000",
+        description="Website design and development. Launch one-page $700, Grow $1,250 with an animated hero, Heavy $2,000 for five pages. You host it. Nashville studio.",
         active="websites.html",
         body=body,
         og_image=f"{SITE}/assets/work/barncentral-home.jpg",
         og_alt="Barn Central homepage, a Webb Spinner Visions website",
     )
 
-
-def services() -> None:
-    body = f"""
-    <header class="page-hero">
-      <div class="wrap">
-        <p class="eyebrow">Services</p>
-        <h1 class="display metal">The studio, in one place.</h1>
-        <p class="lede">AI consulting for company operations comes first. Then logo and animation, promotional video, website design, and hosting you own. Special rates for veterans, charitable, and faith-based organizations.</p>
-      </div>
-    </header>
-    <section class="section">
-      <div class="wrap">
-        <div class="svc-grid">
-          <a class="svc svc-feature" href="ai.html">
-            <span class="svc-kicker">Headline service</span>
-            <h3>AI consulting for company operations</h3>
-            <p>Workflows, reporting, cost tracking, document handling, internal assistants, and process automation. Discovery, a pilot, then rollout.</p>
-            <span class="svc-go">How an engagement works →</span>
-          </a>
-        </div>
-        <div class="svc-grid" style="margin-top:0.9rem">
-          <a class="svc" href="logo.html"><span class="svc-kicker">Identity</span><h3>Logo design &amp; animation</h3><p>A mark, then motion. Quoted after a meeting.</p><span class="svc-go">Open the page →</span></a>
-          <a class="svc" href="video.html"><span class="svc-kicker">Film</span><h3>Promotional videos</h3><p>Spots and heroes. Samples live on this page.</p><span class="svc-go">Open the page →</span></a>
-          <a class="svc" href="websites.html"><span class="svc-kicker">Web</span><h3>Website design &amp; development</h3><p>Launch $700 · Grow $1,250 · Heavy $2,000.</p><span class="svc-go">Open the page →</span></a>
-          <a class="svc" href="hosting.html"><span class="svc-kicker">Ownership</span><h3>Website hosting setup</h3><p>Your domain. Your accounts. You own it.</p><span class="svc-go">Open the page →</span></a>
-        </div>
-      </div>
-    </section>
-    <section class="section" id="visual">
-      <div class="wrap">
-        {visual_sales_html()}
-      </div>
-    </section>
-    <section class="section" id="development">
-      <div class="wrap">
-        {business_dev_html()}
-      </div>
-    </section>
-    <section class="section">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="eyebrow">How a website proceeds</p>
-          <h2>Clear from the first email.</h2>
-        </header>
-        <div class="step-grid">
-          <article class="step"><div class="step-num">01</div><h3>Contact</h3><p>Social links, photos, and the outcome you need.</p></article>
-          <article class="step"><div class="step-num">02</div><h3>Recommend</h3><p>Launch, Grow, Heavy, or a discovery quote. Deposit to start.</p></article>
-          <article class="step"><div class="step-num">03</div><h3>Build</h3><p>Previews until you approve. Two revision rounds on every website package.</p></article>
-          <article class="step"><div class="step-num">04</div><h3>Host</h3><p>Domain and hosting on accounts you control.</p></article>
-          <article class="step"><div class="step-num">05</div><h3>Own</h3><p>Code, photos we place, and any video we make stay with you.</p></article>
-        </div>
-      </div>
-    </section>
-    <section class="section" id="contact">
-      <div class="wrap-narrow">
-        <header class="section-head center">
-          <p class="eyebrow">Contact</p>
-          <h2>Tell us what you sell.</h2>
-        </header>
-        {form_html("services.html", "WSV inquiry — Services")}
-      </div>
-    </section>
-    """
-    page(
-        filename="services.html",
-        title="Services | Websites, film, and AI consulting — WSV",
-        description="Webb Spinner Visions: website packages, brand film, AI consulting, and software you host. Nashville studio, nationwide. Launch $700, Grow $1,250, Heavy $2,000.",
-        active="services.html",
-        body=body,
-    )
 
 
 def ai() -> None:
@@ -1033,7 +841,6 @@ def ai() -> None:
         <p class="lede">Consulting for operations: workflows, reporting, cost tracking, document handling, internal assistants, and process automation. Discovery, a pilot, then rollout. No published price. No promised results.</p>
         <div class="btn-row">
           <a class="btn btn-primary" href="#contact">Start with the job</a>
-          <a class="btn btn-ghost" href="contact.html?package=ai" data-package="ai">Contact Us</a>
         </div>
       </div>
     </header>
@@ -1125,13 +932,6 @@ def ai() -> None:
       </div>
     </section>
 
-    <section class="section">
-      <div class="wrap cta-band">
-        <p>Spider-Force 5 is original software this studio shipped with a few different AI systems. It is a game, not a client system and not this consulting offer.</p>
-        <a class="btn btn-ghost" href="play.html">See the game</a>
-      </div>
-    </section>
-
     <section class="section" id="contact">
       <div class="wrap-narrow">
         <header class="section-head center">
@@ -1171,10 +971,7 @@ def video() -> None:
     <section class="section" aria-label="Video samples">
       <div class="wrap">
         <div class="film-grid">{cards}</div>
-        <div class="cta-band">
-          <p>More on <a href="https://www.youtube.com/@WebbSpinnerVideos" target="_blank" rel="noopener noreferrer">YouTube</a>. Motion on a Grow or Heavy site, or a quoted sales film, starts with what you sell.</p>
-          <a class="btn btn-primary" href="contact.html">Contact Us</a>
-        </div>
+        <p class="note">More on <a href="https://www.youtube.com/@WebbSpinnerVideos" target="_blank" rel="noopener noreferrer">YouTube</a>.</p>
       </div>
     </section>
     """
@@ -1189,51 +986,6 @@ def video() -> None:
         og_alt="Still from a Webb Spinner Visions brand film",
     )
 
-
-def marketing() -> None:
-    body = f"""
-    <header class="page-hero">
-      <div class="wrap">
-        <p class="eyebrow">Marketing</p>
-        <h1 class="display metal">The name, in the places buyers look.</h1>
-        <p class="lede">A local business gets found when the storefront asks for the job, the look matches across truck and phone, and the same name shows up where people already are.</p>
-      </div>
-    </header>
-    <section class="section">
-      <div class="wrap cap-grid">
-        <article class="card"><h3>The site</h3><p>Launch, Grow, or Heavy. Clear offer, real photos, contact form to your email. Hosted on your accounts. <a href="websites.html">See the packages</a>.</p></article>
-        <article class="card"><h3>The motion</h3><p>Grow and Heavy include an animated hero from your photos and logo. Launch starts with a professional photo hero. <a href="video.html">Film samples</a>.</p></article>
-        <article class="card"><h3>The feed</h3><p>X, Facebook, Instagram, YouTube — a format that fits the channel. We do not hand you a 30-post calendar you will not keep.</p></article>
-        <article class="card"><h3>Local presence</h3><p>Service-area language, hours, a map, and a path to write. Nearby buyers should be able to find the next step.</p></article>
-        <article class="card"><h3>Lead path</h3><p>One honest CTA: Contact Us. Inquiries land in the inbox you already use.</p></article>
-        <article class="card"><h3>Visual sales</h3><p>Logo, film, cards, leave-behinds — quoted after a meeting, often bundled with a site.</p></article>
-      </div>
-    </section>
-    <section class="section">
-      <div class="wrap-narrow prose">
-        <h2>Motion when it earns the call</h2>
-        <p>A logo in motion holds the frame. Pin one strong video and it works while you are on the job. That is why Grow and Heavy include the animated hero — the same asset can live on the site and on social.</p>
-        <p>Launch is the standard-profile start: a professional still or slow-rotating social photos. Visual sales — logo animation, short hooks, longer pieces — are quoted after we see what you sell.</p>
-        <p>We started in video, moved into websites, and now ship the system: a storefront that asks for the job, a look that matches, and a name that stays in the room. AI consulting is the same idea applied to a workflow. <a href="ai.html">Read how an engagement works</a>.</p>
-      </div>
-    </section>
-    <section class="section" id="contact">
-      <div class="wrap-narrow">
-        <header class="section-head center">
-          <p class="eyebrow">Contact</p>
-          <h2>Bring the socials. We will map the path.</h2>
-        </header>
-        {form_html("marketing.html", "WSV inquiry — Marketing")}
-      </div>
-    </section>
-    """
-    page(
-        filename="marketing.html",
-        title="Marketing | Site, film, and a path to contact — WSV",
-        description="How Webb Spinner Visions uses a site you own, film, and social to get a local business found. Launch $700, Grow $1,250, Heavy $2,000. Nashville studio.",
-        active="marketing.html",
-        body=body,
-    )
 
 
 def about() -> None:
@@ -1254,7 +1006,7 @@ def about() -> None:
       <div class="wrap split">
         <div class="prose">
           <p>We started in video. We moved into websites. The studio now ships the storefront, the film, and practical AI — with a few different AI systems in the work, and with the owner in control of the accounts.</p>
-          <p>Launch $700 is a professional one-page with a photo hero. Grow $1,250 and Heavy $2,000 include an animated hero. You get the code, the photos we place, any video we make, the domain, and hosting on your accounts.</p>
+          <p>Package prices are on the <a href="websites.html">website page</a>. You get the code, the photos we place, any video we make, and hosting on your accounts.</p>
           <p>The background that still shows up: decades in structural steel estimating, value engineering, and design-build sales. That is why the craft is about closing. On the AI side, Christopher has built bot systems for cost control and reporting inside a company he works for. That company is not named here.</p>
           <p>Special rates for veterans, charitable, and faith-based organizations, and for Tennessee residents in Sumner, Robertson, Macon, Wilson, and Trousdale counties. Deposits start the work.</p>
           <p class="btn-row">
@@ -1270,15 +1022,6 @@ def about() -> None:
             <div class="stat"><b>Yours</b><span>Code, film, domain, accounts</span></div>
           </div>
         </div>
-      </div>
-    </section>
-    <section class="section" id="contact">
-      <div class="wrap-narrow">
-        <header class="section-head center">
-          <p class="eyebrow">Contact</p>
-          <h2>If it has to close, start here.</h2>
-        </header>
-        {form_html("about.html", "WSV inquiry — About")}
       </div>
     </section>
     """
@@ -1361,15 +1104,6 @@ def logo() -> None:
         </div>
       </div>
     </section>
-    <section class="section" id="contact">
-      <div class="wrap-narrow">
-        <header class="section-head center">
-          <p class="eyebrow">Contact</p>
-          <h2>Send the name and where it has to live.</h2>
-        </header>
-        {form_html("logo.html", "WSV inquiry — Logo")}
-      </div>
-    </section>
     """
     page(
         filename="logo.html",
@@ -1388,7 +1122,7 @@ def hosting() -> None:
       <div class="wrap">
         <p class="eyebrow">Website hosting setup</p>
         <h1 class="display metal">Your domain. Your accounts. You own it.</h1>
-        <p class="lede">We set up hosting and the domain with you, on accounts in your name. The site is not rented back to you. Setup is included with every website package. We are not a $25–$150 a month host.</p>
+        <p class="lede">We set up hosting and the domain with you, on accounts in your name. The site is not rented back to you. Setup is included with every website package. We are not a $25–$150/month host.</p>
         <div class="btn-row">
           <a class="btn btn-primary" href="websites.html">Website packages</a>
           <a class="btn btn-ghost" href="contact.html?package=hosting" data-package="hosting">Ask about setup</a>
@@ -1428,15 +1162,6 @@ def hosting() -> None:
           <h3>What hosting setup is not</h3>
           <p>A monthly plan from Webb Spinner Visions. A lock on your domain. A substitute for the website package itself — design and development are priced separately, at $700, $1,250, and $2,000.</p>
         </div>
-      </div>
-    </section>
-    <section class="section" id="contact">
-      <div class="wrap-narrow">
-        <header class="section-head center">
-          <p class="eyebrow">Contact</p>
-          <h2>If you already own the name, start there.</h2>
-        </header>
-        {form_html("hosting.html", "WSV inquiry — Hosting setup")}
       </div>
     </section>
     """
@@ -1480,9 +1205,7 @@ def extras() -> None:
         ("ai.html", "weekly", "0.9"),
         ("logo.html", "monthly", "0.7"),
         ("hosting.html", "monthly", "0.7"),
-        ("services.html", "monthly", "0.7"),
         ("play.html", "monthly", "0.5"),
-        ("marketing.html", "monthly", "0.5"),
         ("about.html", "monthly", "0.6"),
         ("contact.html", "monthly", "0.7"),
     ]
@@ -1512,6 +1235,8 @@ def extras() -> None:
         ("samples.html", "work.html"),
         ("why-video.html", "video.html"),
         ("films.html", "video.html"),
+        ("services.html", "index.html"),
+        ("marketing.html", "index.html"),
     ]:
         redirect(src, dest)
 
@@ -1521,12 +1246,10 @@ def main() -> None:
     play()
     work()
     websites()
-    services()
     ai()
     logo()
     hosting()
     video()
-    marketing()
     about()
     contact()
     extras()
@@ -1535,7 +1258,7 @@ def main() -> None:
 
 Studio site for [webbspinnervisions.net](https://webbspinnervisions.net) — GitHub Pages from `main`, `CNAME` preserved.
 
-Option A look: void black, chrome type, a single red filament, the spider web as structure. Static HTML, CSS, and JS. The homepage is advertising, with a full-screen studio-film intro on the first view of a session. Website samples live on `work.html`. Promotional videos live on `video.html`. Logo and animation live on `logo.html`. Hosting setup lives on `hosting.html`. AI consulting for company operations is `ai.html`.
+Option A look: void black, chrome type, a single red filament, the spider web as structure. Static HTML, CSS, and JS. The homepage is advertising, with a full-screen studio-film intro on the first view of a session. Website samples live on `work.html`. Promotional videos live on `video.html`. Logo and animation live on `logo.html`. Hosting setup lives on `hosting.html`. AI consulting for company operations is `ai.html`. `services.html` and `marketing.html` redirect home. On a phone in portrait the intro shows the full film frame over a blurred copy of the same video.
 
 The homepage hero, and the intro, use `videos/wsv-world-video.mp4` (native MP4, no YouTube chrome).
 

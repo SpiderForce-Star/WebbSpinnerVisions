@@ -59,6 +59,7 @@
   function initIntro() {
     const intro = $("#intro");
     const video = $("#intro-video");
+    const back = $("#intro-video-back");
     if (!intro || !video) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -66,6 +67,10 @@
     if (skipIntro) {
       video.pause();
       video.removeAttribute("src");
+      if (back) {
+        back.pause();
+        back.removeAttribute("src");
+      }
       return;
     }
 
@@ -73,27 +78,53 @@
     const skip = $("#intro-skip");
     const mute = $("#intro-mute");
     const line = $("#intro-service");
+    const portraitQuery = window.matchMedia("(max-width: 900px) and (orientation: portrait)");
     const shell = [".skip", ".site-header", "main", ".site-footer", ".sticky-contact"];
     shell.forEach((sel) => $(sel)?.setAttribute("inert", ""));
     document.body.classList.add("intro-lock");
 
-    video.muted = true;
-    video.playsInline = true;
+    const arm = (el) => {
+      if (!el) return;
+      el.muted = true;
+      el.defaultMuted = true;
+      el.playsInline = true;
+      el.setAttribute("playsinline", "");
+      el.setAttribute("webkit-playsinline", "");
+      if (!el.querySelector("source") && el.dataset.src) {
+        const source = document.createElement("source");
+        source.src = el.dataset.src;
+        source.type = "video/mp4";
+        el.appendChild(source);
+        el.load();
+      }
+    };
+    arm(video);
     video.loop = true;
-    video.setAttribute("playsinline", "");
-    video.setAttribute("webkit-playsinline", "");
-    if (!video.querySelector("source") && video.dataset.src) {
-      const source = document.createElement("source");
-      source.src = video.dataset.src;
-      source.type = "video/mp4";
-      video.appendChild(source);
-      video.load();
-    }
-    const playMuted = () => {
-      const p = video.play();
+    const playEl = (el) => {
+      if (!el) return;
+      const p = el.play();
       if (p && p.catch) p.catch(() => {});
     };
+    const syncBack = () => {
+      if (!back || !portraitQuery.matches) {
+        back?.pause();
+        return;
+      }
+      if (!back.querySelector("source")) arm(back);
+      back.muted = true;
+      back.loop = video.loop;
+      if (video.readyState >= 1 && Math.abs((back.currentTime || 0) - (video.currentTime || 0)) > 0.35) {
+        try { back.currentTime = video.currentTime; } catch (e) {}
+      }
+      if (!video.paused) playEl(back);
+    };
+    const playMuted = () => {
+      playEl(video);
+      syncBack();
+    };
     playMuted();
+    portraitQuery.addEventListener?.("change", syncBack);
+    video.addEventListener("timeupdate", syncBack);
 
     let active = -1;
     const show = (i) => {
@@ -135,6 +166,7 @@
       document.body.classList.remove("intro-lock");
       intro.setAttribute("aria-hidden", "true");
       video.pause();
+      back?.pause();
       shell.forEach((sel) => $(sel)?.removeAttribute("inert"));
       document.dispatchEvent(new CustomEvent("wsv-intro-done"));
       const heading = $("#hero-heading");
@@ -152,8 +184,11 @@
 
     enter?.addEventListener("click", () => {
       video.loop = false;
+      if (back) back.loop = false;
       try { video.currentTime = 0; } catch (e) {}
+      try { if (back) back.currentTime = 0; } catch (e) {}
       video.muted = false;
+      if (back) back.muted = true;
       const attempt = video.play();
       if (attempt && attempt.catch) {
         attempt.catch(() => {
