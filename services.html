@@ -28,6 +28,12 @@
   <link rel="preload" href="assets/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/site.css">
+  <script>
+    try {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches || sessionStorage.getItem("wsv-intro") === "seen")
+        document.documentElement.classList.add("intro-done");
+    } catch (e) {}
+  </script>
   
 </head>
 <body>
@@ -59,6 +65,8 @@
         <a href="video.html">Video</a>
         <a href="ai.html">AI consulting</a>
         <a href="about.html">About</a>
+        <a href="logo.html">Logo & animation</a>
+        <a href="hosting.html">Hosting setup</a>
         <a href="play.html">Play</a>
         <a href="services.html" class="is-active" aria-current="page">Services</a>
         <a href="marketing.html">Marketing</a>
@@ -71,7 +79,7 @@
       <div class="wrap">
         <p class="eyebrow">Services</p>
         <h1 class="display metal">The studio, in one place.</h1>
-        <p class="lede">Websites you own. Film and animation. AI consulting. Software you host. Visual sales quoted to the job. Special rates for veterans, charitable, and faith-based organizations.</p>
+        <p class="lede">AI consulting for company operations comes first. Then logo and animation, promotional video, website design, and hosting you own. Special rates for veterans, charitable, and faith-based organizations.</p>
       </div>
     </header>
     <section class="section">
@@ -79,27 +87,16 @@
         <div class="svc-grid">
           <a class="svc svc-feature" href="ai.html">
             <span class="svc-kicker">Headline service</span>
-            <h3>AI consulting</h3>
-            <p>Workflow automation, assistants and bots, reporting and dashboards, customer-facing chat, content and video, and operations. Discovery, a pilot, then rollout.</p>
+            <h3>AI consulting for company operations</h3>
+            <p>Workflows, reporting, cost tracking, document handling, internal assistants, and process automation. Discovery, a pilot, then rollout.</p>
             <span class="svc-go">How an engagement works →</span>
           </a>
         </div>
-        <div class="three-grid" style="margin-top:0.9rem">
-          <article class="card">
-            <h3>Website builds</h3>
-            <p><strong>$700</strong> Launch · <strong>$1,250</strong> Grow · <strong>$2,000</strong> Heavy. You own the code and host it yourself. Samples are on the work page.</p>
-            <p><a href="websites.html">Website packages →</a></p>
-          </article>
-          <article class="card">
-            <h3>Video and animation</h3>
-            <p>Brand films, motion marks, and animated heroes for Grow and Heavy. The sample gallery is its own page.</p>
-            <p><a href="video.html">Watch the films →</a></p>
-          </article>
-          <article class="card">
-            <h3>Software you host</h3>
-            <p>Custom tools for your business. You host them and license them for your own use. Scoped after discovery.</p>
-            <p><a href="contact.html?package=software" data-package="software">Request a software quote →</a></p>
-          </article>
+        <div class="svc-grid" style="margin-top:0.9rem">
+          <a class="svc" href="logo.html"><span class="svc-kicker">Identity</span><h3>Logo design &amp; animation</h3><p>A mark, then motion. Quoted after a meeting.</p><span class="svc-go">Open the page →</span></a>
+          <a class="svc" href="video.html"><span class="svc-kicker">Film</span><h3>Promotional videos</h3><p>Spots and heroes. Samples live on this page.</p><span class="svc-go">Open the page →</span></a>
+          <a class="svc" href="websites.html"><span class="svc-kicker">Web</span><h3>Website design &amp; development</h3><p>Launch $700 · Grow $1,250 · Heavy $2,000.</p><span class="svc-go">Open the page →</span></a>
+          <a class="svc" href="hosting.html"><span class="svc-kicker">Ownership</span><h3>Website hosting setup</h3><p>Your domain. Your accounts. You own it.</p><span class="svc-go">Open the page →</span></a>
         </div>
       </div>
     </section>
@@ -170,8 +167,8 @@
             <p>Launch / Grow / Heavy so the owner picks a real scope. Prices are $700, $1,250, and $2,000.</p>
           </li>
           <li>
-            <h3>AI consulting</h3>
-            <p>Workflow automation, assistants, reporting, customer chat, content, and operations. Discovery, a pilot, then rollout. Scoped after we see the job. No invented menu price.</p>
+            <h3>AI consulting for company operations</h3>
+            <p>Workflows, reporting, cost tracking, document handling, internal assistants, and process automation. Discovery, a pilot, then rollout. Scoped after we see the job. No invented menu price.</p>
           </li>
           <li>
             <h3>Close-the-sale craft</h3>
@@ -228,7 +225,8 @@
               <option value="Heavy">Heavy Site — 5 pages, custom ($2,000)</option>
               <option value="Visual sales">Visual sales — logo, animation, video, cards</option>
               <option value="Software">Software / App development</option>
-              <option value="AI consulting">AI consulting</option>
+              <option value="AI consulting">AI consulting — company operations</option>
+              <option value="Hosting">Website hosting setup</option>
               <option value="Not sure">Not sure yet — help me choose</option>
             </select>
           </label>
@@ -273,6 +271,8 @@
       </div>
       <div class="footer-col">
         <h2>More</h2>
+          <a href="logo.html">Logo & animation</a>
+          <a href="hosting.html">Hosting setup</a>
           <a href="play.html">Play</a>
           <a href="services.html">Services</a>
           <a href="marketing.html">Marketing</a>

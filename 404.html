@@ -28,6 +28,12 @@
   <link rel="preload" href="assets/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/site.css">
+  <script>
+    try {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches || sessionStorage.getItem("wsv-intro") === "seen")
+        document.documentElement.classList.add("intro-done");
+    } catch (e) {}
+  </script>
   
 </head>
 <body>
@@ -59,6 +65,8 @@
         <a href="video.html">Video</a>
         <a href="ai.html">AI consulting</a>
         <a href="about.html">About</a>
+        <a href="logo.html">Logo & animation</a>
+        <a href="hosting.html">Hosting setup</a>
         <a href="play.html">Play</a>
         <a href="services.html">Services</a>
         <a href="marketing.html">Marketing</a>
@@ -108,6 +116,8 @@
       </div>
       <div class="footer-col">
         <h2>More</h2>
+          <a href="logo.html">Logo & animation</a>
+          <a href="hosting.html">Hosting setup</a>
           <a href="play.html">Play</a>
           <a href="services.html">Services</a>
           <a href="marketing.html">Marketing</a>

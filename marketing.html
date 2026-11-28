@@ -28,6 +28,12 @@
   <link rel="preload" href="assets/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/site.css">
+  <script>
+    try {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches || sessionStorage.getItem("wsv-intro") === "seen")
+        document.documentElement.classList.add("intro-done");
+    } catch (e) {}
+  </script>
   
 </head>
 <body>
@@ -59,6 +65,8 @@
         <a href="video.html">Video</a>
         <a href="ai.html">AI consulting</a>
         <a href="about.html">About</a>
+        <a href="logo.html">Logo & animation</a>
+        <a href="hosting.html">Hosting setup</a>
         <a href="play.html">Play</a>
         <a href="services.html">Services</a>
         <a href="marketing.html" class="is-active" aria-current="page">Marketing</a>
@@ -125,7 +133,8 @@
               <option value="Heavy">Heavy Site — 5 pages, custom ($2,000)</option>
               <option value="Visual sales">Visual sales — logo, animation, video, cards</option>
               <option value="Software">Software / App development</option>
-              <option value="AI consulting">AI consulting</option>
+              <option value="AI consulting">AI consulting — company operations</option>
+              <option value="Hosting">Website hosting setup</option>
               <option value="Not sure">Not sure yet — help me choose</option>
             </select>
           </label>
@@ -170,6 +179,8 @@
       </div>
       <div class="footer-col">
         <h2>More</h2>
+          <a href="logo.html">Logo & animation</a>
+          <a href="hosting.html">Hosting setup</a>
           <a href="play.html">Play</a>
           <a href="services.html">Services</a>
           <a href="marketing.html">Marketing</a>
