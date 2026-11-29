@@ -49,12 +49,13 @@
   const SOUND_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>';
 
   const INTRO_LINES = [
-    "AI Consulting for Company Operations",
+    "AI Specialist Services — Consulting for Company Operations",
     "Logo Design & Animation",
     "Promotional Videos",
     "Website Design & Development",
-    "Website Hosting Setup (your own hosting)",
+    "Website Hosting Setup",
   ];
+  const INTRO_CUES = [0, 5.4, 10.6, 15.8, 21];
 
   function initIntro() {
     const intro = $("#intro");
@@ -69,7 +70,6 @@
       return;
     }
 
-    const enter = $("#intro-enter");
     const skip = $("#intro-skip");
     const mute = $("#intro-mute");
     const line = $("#intro-service");
@@ -79,8 +79,6 @@
 
     const arm = (el) => {
       if (!el) return;
-      el.muted = true;
-      el.defaultMuted = true;
       el.playsInline = true;
       el.setAttribute("playsinline", "");
       el.setAttribute("webkit-playsinline", "");
@@ -93,12 +91,9 @@
       }
     };
     arm(video);
-    video.loop = true;
-    const playMuted = () => {
-      const p = video.play();
-      if (p && p.catch) p.catch(() => {});
-    };
-    playMuted();
+    video.loop = false;
+    video.muted = false;
+    video.defaultMuted = false;
 
     let active = -1;
     const show = (i) => {
@@ -117,11 +112,13 @@
     show(0);
 
     const syncFromTime = () => {
-      const dur = Number.isFinite(video.duration) && video.duration > 0.5 ? video.duration : 26.67;
-      const i = Math.min(INTRO_LINES.length - 1, Math.floor(video.currentTime / (dur / INTRO_LINES.length)));
+      const t = video.currentTime || 0;
+      let i = 0;
+      for (let n = 0; n < INTRO_CUES.length; n += 1) if (t >= INTRO_CUES[n]) i = n;
       show(i);
     };
     video.addEventListener("timeupdate", syncFromTime);
+    const sparks = initIntroSparks();
 
     const paintMute = () => {
       if (!mute) return;
@@ -132,9 +129,27 @@
     paintMute();
 
     let settled = false;
+    let userSetMute = false;
+    const unlockEvents = ["pointerdown", "touchstart", "keydown", "scroll", "wheel"];
+    const onInteract = (e) => {
+      if (settled || userSetMute || !video.muted) return;
+      const target = e.target;
+      if (target && target.closest && target.closest("#intro-mute")) return;
+      video.muted = false;
+      const resumed = video.play();
+      if (resumed && resumed.catch) resumed.catch(() => { video.muted = true; paintMute(); });
+      paintMute();
+    };
+    const detachInteract = () => {
+      unlockEvents.forEach((name) => document.removeEventListener(name, onInteract, true));
+    };
+    unlockEvents.forEach((name) => document.addEventListener(name, onInteract, true));
+
     const settle = () => {
       if (settled) return;
       settled = true;
+      detachInteract();
+      sparks.stop();
       try { sessionStorage.setItem("wsv-intro", "seen"); } catch (e) {}
       document.documentElement.classList.add("intro-done");
       document.body.classList.remove("intro-lock");
@@ -155,31 +170,31 @@
       window.setTimeout(settle, 900);
     };
 
-    enter?.addEventListener("click", () => {
-      video.loop = false;
-      try { video.currentTime = 0; } catch (e) {}
-      video.muted = false;
-      const attempt = video.play();
-      if (attempt && attempt.catch) {
-        attempt.catch(() => {
-          video.muted = true;
-          playMuted();
-        });
-      }
-      show(0);
-      if (enter) enter.hidden = true;
+    const started = video.play();
+    if (started && started.then) {
+      started.then(() => paintMute()).catch(() => {
+        video.muted = true;
+        const fallback = video.play();
+        if (fallback && fallback.catch) fallback.catch(() => {});
+        paintMute();
+      });
+    } else {
       paintMute();
-      skip?.focus();
-    });
+    }
+
     skip?.addEventListener("click", finish);
     mute?.addEventListener("click", () => {
+      userSetMute = true;
       video.muted = !video.muted;
-      if (!video.muted) playMuted();
+      if (!video.muted) {
+        const resumed = video.play();
+        if (resumed && resumed.catch) resumed.catch(() => { video.muted = true; paintMute(); });
+      }
       paintMute();
     });
     video.addEventListener("ended", finish);
 
-    const focusables = () => [enter, skip, mute].filter((el) => el && !el.hidden);
+    const focusables = () => [skip, mute].filter((el) => el && !el.hidden);
     document.addEventListener("keydown", (e) => {
       if (settled || intro.classList.contains("is-leaving")) return;
       if (e.key === "Escape") {
@@ -199,7 +214,115 @@
       next.focus();
     }, true);
 
-    window.setTimeout(() => enter?.focus(), 0);
+    window.setTimeout(() => skip?.focus(), 0);
+  }
+
+  function initIntroSparks() {
+    const canvas = $("#intro-sparks");
+    if (!canvas) return { stop() {} };
+    const ctx = canvas.getContext("2d", { alpha: true });
+    if (!ctx) return { stop() {} };
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const portrait = window.matchMedia("(max-width: 900px) and (orientation: portrait)");
+    const clouds = [
+      { x: 0.22, y: 0.16, rx: 0.42, ry: 0.2, color: [120, 18, 32], a: 0.55, drift: 0.00004 },
+      { x: 0.72, y: 0.12, rx: 0.38, ry: 0.18, color: [150, 90, 28], a: 0.38, drift: 0.00003 },
+      { x: 0.48, y: 0.22, rx: 0.28, ry: 0.14, color: [70, 40, 110], a: 0.28, drift: 0.00005 },
+      { x: 0.3, y: 0.84, rx: 0.4, ry: 0.18, color: [90, 16, 40], a: 0.5, drift: 0.000035 },
+      { x: 0.78, y: 0.86, rx: 0.36, ry: 0.16, color: [160, 110, 40], a: 0.32, drift: 0.000045 },
+      { x: 0.55, y: 0.78, rx: 0.22, ry: 0.12, color: [40, 90, 120], a: 0.22, drift: 0.00005 },
+    ];
+    const stars = Array.from({ length: 70 }, () => ({
+      x: Math.random(),
+      band: Math.random() < 0.5 ? 0 : 1,
+      y: Math.random(),
+      r: Math.random() < 0.15 ? 1.6 : Math.random() * 1.1 + 0.3,
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.0012 + Math.random() * 0.0022,
+      gold: Math.random() > 0.62,
+    }));
+    let raf = 0;
+    let running = true;
+    let hidden = document.hidden;
+    const resize = () => {
+      const parent = canvas.parentElement;
+      if (!parent) return;
+      const rect = parent.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    const bandY = (band, y, h) => (band === 0 ? y * 0.4 * h : h * (0.62 + y * 0.38));
+    const draw = (now) => {
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+      if (!portrait.matches || w < 2 || h < 2) return;
+      const t = reduced ? 0 : now;
+      clouds.forEach((cloud) => {
+        const ox = Math.sin(t * cloud.drift + cloud.x * 8) * w * 0.03;
+        const oy = Math.cos(t * cloud.drift * 0.8 + cloud.y * 6) * h * 0.012;
+        const cx = cloud.x * w + ox;
+        const cy = cloud.y * h + oy;
+        const grd = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(cloud.rx * w, cloud.ry * h));
+        const [r, g, b] = cloud.color;
+        grd.addColorStop(0, `rgba(${r},${g},${b},${cloud.a})`);
+        grd.addColorStop(0.55, `rgba(${r},${g},${b},${cloud.a * 0.35})`);
+        grd.addColorStop(1, `rgba(${r},${g},${b},0)`);
+        ctx.fillStyle = grd;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, cloud.rx * w, cloud.ry * h, 0, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.save();
+      ctx.globalAlpha = 0.14;
+      ctx.strokeStyle = "rgba(226,230,236,0.9)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.5, h * 0.4);
+      ctx.bezierCurveTo(w * 0.2, h * 0.22, w * 0.15, h * 0.08, w * 0.05, h * 0.02);
+      ctx.moveTo(w * 0.5, h * 0.4);
+      ctx.bezierCurveTo(w * 0.8, h * 0.2, w * 0.82, h * 0.08, w * 0.95, h * 0.03);
+      ctx.moveTo(w * 0.5, h * 0.62);
+      ctx.bezierCurveTo(w * 0.22, h * 0.78, w * 0.18, h * 0.9, w * 0.06, h * 0.98);
+      ctx.moveTo(w * 0.5, h * 0.62);
+      ctx.bezierCurveTo(w * 0.78, h * 0.8, w * 0.84, h * 0.92, w * 0.96, h * 0.97);
+      ctx.stroke();
+      ctx.restore();
+      stars.forEach((star) => {
+        const tw = reduced ? 0.75 : 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * star.speed + star.phase));
+        const y = bandY(star.band, star.y, h);
+        ctx.beginPath();
+        ctx.fillStyle = star.gold
+          ? `rgba(232, 190, 96, ${tw})`
+          : `rgba(236, 240, 246, ${tw})`;
+        ctx.arc(star.x * w, y, star.r * (0.7 + tw * 0.5), 0, Math.PI * 2);
+        ctx.fill();
+      });
+    };
+    const frame = (now) => {
+      if (!running) return;
+      if (!hidden) draw(now);
+      raf = window.requestAnimationFrame(frame);
+    };
+    const onHide = () => {
+      hidden = document.hidden;
+      if (!hidden && running && !reduced) draw(performance.now());
+    };
+    resize();
+    window.addEventListener("resize", resize);
+    document.addEventListener("visibilitychange", onHide);
+    if (reduced) draw(0);
+    else raf = window.requestAnimationFrame(frame);
+    return {
+      stop() {
+        running = false;
+        if (raf) window.cancelAnimationFrame(raf);
+        window.removeEventListener("resize", resize);
+        document.removeEventListener("visibilitychange", onHide);
+      },
+    };
   }
 
   function initHero() {

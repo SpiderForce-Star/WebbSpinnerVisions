@@ -509,31 +509,29 @@ WORK_CARDS = (
 
 def intro_html() -> str:
     return """
-  <div id="intro" class="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title" aria-describedby="intro-help">
-    <img id="intro-bars" class="intro-bars" src="assets/intro-bars.webp" alt="" width="1280" height="720" decoding="async">
-    <video id="intro-video" class="intro-video" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="assets/film-poster.jpg" data-src="videos/wsv-world-video.mp4?v=20261128" aria-label="Webb Spinner Visions studio film"></video>
+  <div id="intro" class="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+    <div class="intro-field" aria-hidden="true">
+      <canvas id="intro-sparks" class="intro-sparks"></canvas>
+    </div>
+    <p id="intro-title" class="intro-wordmark"><span class="metal">WEBB SPINNER</span><span class="filament-text">VISIONS</span></p>
+    <div class="intro-stage">
+      <video id="intro-video" class="intro-video" autoplay playsinline webkit-playsinline preload="metadata" poster="assets/film-poster.jpg" data-src="videos/wsv-world-video.mp4?v=20261128" aria-label="Webb Spinner Visions studio film"></video>
+    </div>
     <div class="intro-shade" aria-hidden="true"></div>
     <div class="intro-ui">
-      <p id="intro-title" class="intro-kicker">Webb Spinner Visions</p>
       <p id="intro-service" class="intro-service" aria-live="polite"></p>
-      <p id="intro-help" class="intro-help"><span class="intro-help-wide">The film is silent until you enter. Enter plays it from the start with sound. Skip opens the studio.</span><span class="intro-help-narrow">Tap Enter for sound · Skip to the site</span></p>
-      <div class="intro-actions">
-        <button id="intro-enter" class="intro-enter" type="button">
-          <span class="intro-enter-label">Enter</span>
-          <span class="intro-enter-sub">Tap to enter with sound</span>
-        </button>
-        <button id="intro-skip" class="intro-skip" type="button">Skip</button>
-        <button id="intro-mute" class="intro-mute" type="button" aria-pressed="true" aria-label="Unmute film">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3 3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4 9.91 6.09 12 8.18V4z"/></svg>
-        </button>
-      </div>
     </div>
+    <button id="intro-skip" class="intro-skip" type="button">Skip</button>
+    <button id="intro-mute" class="intro-mute" type="button" aria-pressed="false" aria-label="Mute film">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+    </button>
   </div>"""
 
 
 def home() -> None:
     body = f"""
     <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-cosmos" aria-hidden="true"></div>
       {WEB_SVG}
       <div class="hero-stage">
         <div class="hero-copy">
@@ -1258,9 +1256,9 @@ def main() -> None:
 
 Studio site for [webbspinnervisions.net](https://webbspinnervisions.net) — GitHub Pages from `main`, `CNAME` preserved.
 
-Option A look: void black, chrome type, a single red filament, the spider web as structure. Static HTML, CSS, and JS. The homepage is advertising, with a full-screen studio-film intro on the first view of a session. Website samples live on `work.html`. Promotional videos live on `video.html`. Logo and animation live on `logo.html`. Hosting setup lives on `hosting.html`. AI consulting for company operations is `ai.html`. `services.html` and `marketing.html` redirect home. On a phone in portrait the intro shows the full film frame over a blurred copy of the same video.
+Option A look: void black, chrome type, a single red filament, the spider web as structure. Static HTML, CSS, and JS. The homepage is advertising, with a full-screen studio-film intro on the first view of a session. Website samples live on `work.html`. Promotional videos live on `video.html`. Logo and animation live on `logo.html`. Hosting setup lives on `hosting.html`. AI consulting for company operations is `ai.html`. `services.html` and `marketing.html` redirect home. On a phone in portrait the intro keeps the full film frame and fills the space around it with a drawn web and filament, not a second video.
 
-The homepage hero and the intro use `videos/wsv-world-video.mp4`, a fast-start H.264 file with AAC audio. On a phone in portrait the bars behind that frame are a still image, `assets/intro-bars.webp`, not a second video.
+The homepage hero and the intro use `videos/wsv-world-video.mp4`, a fast-start H.264 file with AAC audio. Portrait does not play a second copy.
 
 ```
 python scripts/build_site.py

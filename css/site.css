@@ -1196,14 +1196,48 @@ figure { margin: 0; }
   object-fit: cover;
   background: #000;
 }
-.intro-bars {
+.intro-field {
   display: none;
   position: absolute;
-  z-index: 0;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+  background: #05030a;
+  overflow: hidden;
+}
+.intro-sparks { width: 100%; height: 100%; display: block; }
+.intro-field::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.18;
+  background:
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0 1px, transparent 1px 4px);
+  mix-blend-mode: overlay;
+}
+.intro-wordmark {
+  display: none;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 0.9;
+}
+.hero-cosmos {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 42% 32% at 12% 18%, rgba(140, 24, 40, 0.28), transparent 70%),
+    radial-gradient(ellipse 36% 28% at 86% 78%, rgba(180, 120, 40, 0.18), transparent 72%),
+    radial-gradient(ellipse 24% 20% at 74% 16%, rgba(70, 110, 150, 0.14), transparent 70%);
+  animation: cosmos-drift 32s ease-in-out infinite alternate;
+}
+@keyframes cosmos-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-1.5%, 1%, 0) scale(1.04); }
 }
 .intro-shade {
   position: absolute;
@@ -1250,63 +1284,33 @@ figure { margin: 0; }
   transform: none;
   transition: opacity 0.45s var(--ease), transform 0.45s var(--ease);
 }
-.intro-help {
-  margin: 0;
-  max-width: 46rem;
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-.intro-help-narrow { display: none; }
-.intro-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.7rem;
-  margin-top: 0.35rem;
-}
-.intro-enter {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 64px;
-  min-width: 11rem;
-  padding: 0.7rem 1.4rem;
-  border: 0;
-  border-radius: 999px;
-  background: var(--chrome);
-  color: #141416;
-  cursor: pointer;
-}
-.intro-enter-label {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 1.35rem;
-  letter-spacing: -0.03em;
-  line-height: 1;
-}
-.intro-enter-sub {
-  margin-top: 0.2rem;
-  font-size: 0.78rem;
-  letter-spacing: 0.01em;
-}
+.intro-ui { padding-bottom: calc(4.6rem + env(safe-area-inset-bottom)); }
 .intro-skip,
 .intro-mute {
-  min-height: 48px;
-  min-width: 48px;
-  padding: 0.65rem 1rem;
+  position: absolute;
+  z-index: 3;
+  bottom: calc(0.85rem + env(safe-area-inset-bottom));
+  min-height: 44px;
+  min-width: 44px;
   border-radius: 999px;
   border: 1px solid var(--line-strong);
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(0, 0, 0, 0.55);
   color: var(--ink);
   font-family: var(--font-display);
+  font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
 }
-.intro-mute { display: grid; place-items: center; padding: 0; width: 48px; }
+.intro-skip { left: 0.85rem; padding: 0 0.85rem; }
+.intro-mute {
+  right: 0.85rem;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
 .intro-mute svg { width: 18px; height: 18px; }
-.intro-enter:hover,
 .intro-skip:hover,
 .intro-mute:hover { border-color: var(--filament); }
 .intro.is-leaving {
@@ -1318,44 +1322,63 @@ figure { margin: 0; }
 }
 html.intro-done .intro { display: none !important; }
 
-/* Portrait: show the full 16:9 frame so the wordmark is not side-cropped.
-   A blurred copy of the film fills the bars. Controls sit in the lower bar. */
+/* Portrait: full film frame, cosmic field around it, wordmark above, services below. */
 @media (max-width: 900px) and (orientation: portrait) {
-  #intro-video {
+  .intro {
+    display: grid;
+    grid-template-rows: minmax(6.4rem, 1fr) auto minmax(7.2rem, 1fr);
+    background: #05030a;
+  }
+  .intro-field { display: block; grid-row: 1 / -1; grid-column: 1; }
+  .intro-wordmark {
+    display: block;
+    position: relative;
+    z-index: 3;
+    grid-row: 1;
+    align-self: center;
+    padding: 0 0.7rem;
+    font-size: clamp(1.85rem, 9.2vw, 2.65rem);
+    letter-spacing: -0.045em;
+    text-shadow: 0 0 24px rgba(255, 70, 60, 0.28), 0 0 18px rgba(214, 170, 72, 0.2);
+  }
+  .intro-wordmark span { display: block; }
+  .intro-wordmark .filament-text { margin-left: 0; }
+  .intro-stage {
+    position: relative;
     inset: auto;
-    left: 0;
+    grid-row: 2;
+    z-index: 2;
+    width: 100%;
+  }
+  #intro-video {
+    position: relative;
+    inset: auto;
+    top: auto;
+    left: auto;
     width: 100%;
     height: auto;
     aspect-ratio: 16 / 9;
-    top: 50%;
-    transform: translateY(-50%);
+    transform: none;
     object-fit: contain;
-    z-index: 1;
     background: transparent;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
   }
-  .intro-bars { display: block; }
-  .intro-shade {
-    z-index: 1;
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0) 34%, rgba(0, 0, 0, 0) 56%, rgba(0, 0, 0, 0.72) 74%, rgba(0, 0, 0, 0.92) 100%);
-  }
+  .intro-shade { display: none; }
   .intro-ui {
-    z-index: 2;
-    gap: 0.4rem;
-    padding-bottom: calc(0.85rem + env(safe-area-inset-bottom));
+    position: relative;
+    grid-row: 3;
+    min-height: 0;
+    z-index: 3;
+    justify-content: center;
+    padding-top: 0.4rem;
+    padding-bottom: calc(4.4rem + env(safe-area-inset-bottom));
   }
-  .intro-kicker { font-size: 0.68rem; }
   .intro-service {
-    font-size: clamp(1.02rem, 4.4vw, 1.28rem);
-    max-width: 26ch;
-    min-height: 2.4em;
-    letter-spacing: -0.03em;
+    font-size: clamp(1.15rem, 4.8vw, 1.55rem);
+    max-width: 18ch;
+    min-height: 2.5em;
   }
-  .intro-help { font-size: 0.8rem; max-width: 22rem; }
-  .intro-help-wide { display: none; }
-  .intro-help-narrow { display: inline; }
-  .intro-enter { min-height: 52px; min-width: 8.2rem; padding: 0.4rem 0.95rem; }
-  .intro-enter-label { font-size: 1.12rem; }
-  .intro-enter-sub { font-size: 0.68rem; }
 }
 body.intro-lock { overflow: hidden; }
 
@@ -1363,7 +1386,7 @@ body.intro-lock { overflow: hidden; }
   html { scroll-behavior: auto; }
   .hero-media video { display: none; }
   .intro { display: none !important; }
-  .intro.is-leaving { animation: none; }
+  .intro.is-leaving, .hero-cosmos { animation: none; }
   .intro-service.is-on { transition: none; }
   .btn:hover, .work-card:hover, .film-card:hover, .svc:hover { transform: none; }
   .drawer { transition: none; }

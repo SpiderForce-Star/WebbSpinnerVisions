@@ -144,25 +144,26 @@ def main():
         ip.locator("#intro-service.is-on").wait_for(timeout=8000)
         service = ip.locator("#intro-service").inner_text().strip()
         if service not in (
-            "AI Consulting for Company Operations",
+            "AI Specialist Services — Consulting for Company Operations",
             "Logo Design & Animation",
             "Promotional Videos",
             "Website Design & Development",
-            "Website Hosting Setup (your own hosting)",
+            "Website Hosting Setup",
         ):
             ISSUES.append(f"intro service overlay missing, got {service!r}")
-        for sel in ("#intro-enter", "#intro-skip", "#intro-mute"):
+        for sel in ("#intro-skip", "#intro-mute"):
             if ip.locator(sel).count() == 0:
                 ISSUES.append(f"intro missing {sel}")
+        if ip.locator("#intro-enter").count() or ip.locator("#intro-help").count():
+            ISSUES.append("intro still has the enter button or helper line")
         attrs = ip.locator("#intro-video").evaluate(
             """(v) => ({
-              muted: v.muted,
               playsInline: v.playsInline,
               loop: v.loop,
               cover: getComputedStyle(v).objectFit
             })"""
         )
-        if not attrs["muted"] or not attrs["playsInline"] or attrs["cover"] != "cover":
+        if not attrs["playsInline"] or attrs["loop"] or attrs["cover"] != "cover":
             ISSUES.append(f"intro video attrs {attrs}")
         phone = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
         pp = phone.new_page()
@@ -171,29 +172,39 @@ def main():
         portrait = pp.locator("#intro-video").evaluate(
             """(v) => ({
               fit: getComputedStyle(v).objectFit,
-              bars: getComputedStyle(document.getElementById('intro-bars')).display,
+              field: getComputedStyle(document.querySelector('.intro-field')).display,
+              titleTop: document.getElementById('intro-title').getBoundingClientRect().top,
+              videoTop: document.getElementById('intro-video').getBoundingClientRect().top,
               videos: document.querySelectorAll('#intro video').length,
-              help: document.querySelector('.intro-help').innerText.trim(),
-              actionsTop: document.querySelector('.intro-actions').getBoundingClientRect().top,
+              serviceTop: document.getElementById('intro-service').getBoundingClientRect().top,
               videoBottom: (window.innerHeight + Math.min(window.innerHeight, window.innerWidth * 9 / 16)) / 2
             })"""
         )
         if portrait["fit"] != "contain":
             ISSUES.append(f"portrait intro fit {portrait['fit']}")
-        if portrait["bars"] == "none":
-            ISSUES.append("portrait still backdrop is hidden")
+        if portrait["field"] == "none":
+            ISSUES.append("portrait cosmic field is hidden")
+        if portrait["titleTop"] > portrait["videoTop"]:
+            ISSUES.append("portrait wordmark is not above the film")
         if portrait["videos"] != 1:
             ISSUES.append(f"portrait intro decodes {portrait['videos']} videos")
-        if "Tap Enter for sound" not in portrait["help"]:
-            ISSUES.append(f"portrait helper copy {portrait['help']!r}")
-        if portrait["actionsTop"] < portrait["videoBottom"] - 4:
-            ISSUES.append(f"portrait controls cover the film {portrait}")
+        if portrait["serviceTop"] < portrait["videoBottom"] - 4:
+            ISSUES.append(f"portrait service line covers the film {portrait}")
         phone.close()
-        ip.locator("#intro-enter").click()
         ip.wait_for_timeout(400)
-        after = ip.locator("#intro-video").evaluate("(v) => ({ loop: v.loop, hiddenEnter: document.getElementById('intro-enter').hidden })")
-        if after["loop"] or not after["hiddenEnter"]:
-            ISSUES.append(f"enter did not start the sounded play {after}")
+        if ip.evaluate("() => document.getElementById('intro-video').muted"):
+            ip.mouse.click(720, 420)
+            ip.wait_for_timeout(300)
+            if ip.evaluate("() => document.getElementById('intro-video').muted"):
+                ISSUES.append("first interaction did not unmute the intro")
+        ip.locator("#intro-mute").click()
+        ip.wait_for_timeout(200)
+        if not ip.evaluate("() => document.getElementById('intro-video').muted"):
+            ISSUES.append("mute toggle did not mute")
+        ip.mouse.click(720, 420)
+        ip.wait_for_timeout(200)
+        if not ip.evaluate("() => document.getElementById('intro-video').muted"):
+            ISSUES.append("a later click overrode the mute toggle")
         ip.locator("#intro-skip").click()
         ip.wait_for_timeout(1000)
         if not ip.evaluate("() => document.documentElement.classList.contains('intro-done')"):
