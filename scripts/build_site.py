@@ -1102,6 +1102,24 @@ def logo() -> None:
         </div>
       </div>
     </section>
+    <section class="section" aria-labelledby="logo-reveal">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">Logo animation</p>
+          <h2 id="logo-reveal">Concept piece: 3D industrial logo reveal for ACI Building Systems</h2>
+        </header>
+        <article class="logo-reveal-card">
+          <div class="logo-reveal-frame">
+            <video id="logo-aci-reveal" controls muted playsinline webkit-playsinline preload="metadata" poster="assets/logo-aci-concept-poster.jpg?v=20261129r15" width="720" height="720" aria-label="Concept piece: 3D industrial logo reveal for ACI Building Systems">
+              <source src="videos/logo-aci-concept.mp4?v=20261129r15" type="video/mp4">
+            </video>
+          </div>
+          <div class="film-body">
+            <p>Practice concept animation, shared with ACI. Not a client project.</p>
+          </div>
+        </article>
+      </div>
+    </section>
     """
     page(
         filename="logo.html",
@@ -1256,7 +1274,7 @@ def main() -> None:
 
 Studio site for [webbspinnervisions.net](https://webbspinnervisions.net) — GitHub Pages from `main`, `CNAME` preserved.
 
-Option A look: void black, chrome type, a single red filament, the spider web as structure. Static HTML, CSS, and JS. The homepage is advertising, with a full-screen studio-film intro on the first view of a session. Website samples live on `work.html`. Promotional videos live on `video.html`. Logo and animation live on `logo.html`. Hosting setup lives on `hosting.html`. AI consulting for company operations is `ai.html`. `services.html` and `marketing.html` redirect home. On a phone in portrait the intro keeps the full film frame and fills the space around it with a retro nebula and starfield. A few web strands stay as a faint accent. Portrait does not play a second video.
+Option A look: void black, chrome type, a single red filament, the spider web as structure. Static HTML, CSS, and JS. The homepage is advertising, with a full-screen studio-film intro on the first view of a session. Website samples live on `work.html`. Promotional videos live on `video.html`. Logo and animation live on `logo.html`, including a practice concept logo reveal for ACI Building Systems. It is shared with ACI and is not a client project. Hosting setup lives on `hosting.html`. AI consulting for company operations is `ai.html`. `services.html` and `marketing.html` redirect home. On a phone in portrait the intro keeps the full film frame and fills the space around it with a retro nebula and starfield. A few web strands stay as a faint accent. Portrait does not play a second video.
 
 The intro uses `videos/wsv-world-video.mp4` (the walk into the entrance film) with a cinematic trailer score: a varied horn theme that turns when the woman is fully in frame, louder drums, and a continuous tutti climax. The framed film on the homepage uses `videos/wsv-globe-hero.mp4`, the red spider with the gold globe. Both are fast-start H.264. The hero stays muted until the intro has finished.
 
