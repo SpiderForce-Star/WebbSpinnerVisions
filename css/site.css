@@ -1379,7 +1379,7 @@ html.intro-done .intro { display: none !important; }
     z-index: 1;
     width: 100%;
     height: auto;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 1104 / 816;
     transform: none;
     object-fit: contain;
     background: transparent;

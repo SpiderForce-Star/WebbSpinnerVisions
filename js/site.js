@@ -55,7 +55,7 @@
     "Website Design & Development",
     "Website Hosting Setup",
   ];
-  const INTRO_CUES = [0, 5.4, 10.6, 15.8, 21];
+  const INTRO_CUES = [0, 8.2, 15.4, 22.6, 29.4];
 
   function initIntro() {
     const intro = $("#intro");
@@ -226,7 +226,13 @@
     if (!ctx) return noop;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const portrait = window.matchMedia("(max-width: 900px) and (orientation: portrait)");
-    const BEATS = [2.8, 8.0, 13.2, 18.4, 24.2];
+    const BEATS = [
+      { t: 3.5, strength: 1.85 },
+      { t: 6.21, strength: 1.25 },
+      { t: 11.8, strength: 1 },
+      { t: 18.8, strength: 1 },
+      { t: 25.8, strength: 1 },
+    ];
     const clouds = [
       { x: 0.12, y: 0.1, rx: 0.58, ry: 0.3, color: [128, 22, 40], a: 0.7, drift: 0.000016, depth: 0.35 },
       { x: 0.72, y: 0.16, rx: 0.5, ry: 0.26, color: [168, 96, 32], a: 0.55, drift: 0.000014, depth: 0.32 },
@@ -285,12 +291,12 @@
     let running = true;
     let hidden = document.hidden;
 
-    const pulse = () => {
+    const pulse = (strength = 1) => {
       if (reduced) return;
       const now = performance.now();
       if (now - lastPulse < 420) return;
       lastPulse = now;
-      pulses.push(now);
+      pulses.push({ t: now, strength });
     };
     const resize = () => {
       const parent = canvas.parentElement;
@@ -339,17 +345,17 @@
       if (!video) return;
       const vt = video.currentTime || 0;
       if (vt + 0.05 < lastVt) {
-        const next = BEATS.findIndex((b) => b > vt);
+        const next = BEATS.findIndex((b) => b.t > vt);
         beatIndex = next < 0 ? BEATS.length : next;
       }
       const jumped = vt - lastVt > 0.8;
       lastVt = vt;
       if (jumped) {
-        while (beatIndex < BEATS.length && vt >= BEATS[beatIndex]) beatIndex += 1;
+        while (beatIndex < BEATS.length && vt >= BEATS[beatIndex].t) beatIndex += 1;
         return;
       }
-      while (beatIndex < BEATS.length && vt >= BEATS[beatIndex]) {
-        pulse();
+      while (beatIndex < BEATS.length && vt >= BEATS[beatIndex].t) {
+        pulse(BEATS[beatIndex].strength);
         beatIndex += 1;
       }
     };
@@ -378,9 +384,9 @@
       const film = filmBand();
       let bloom = 0;
       for (let i = pulses.length - 1; i >= 0; i -= 1) {
-        const age = (now - pulses[i]) / 900;
+        const age = (now - pulses[i].t) / (900 + pulses[i].strength * 120);
         if (age > 1) { pulses.splice(i, 1); continue; }
-        bloom = Math.max(bloom, 1 - age);
+        bloom = Math.max(bloom, (1 - age) * Math.min(pulses[i].strength, 1.55));
       }
       clouds.forEach((cloud) => {
         const travel = t * cloud.drift;
@@ -478,22 +484,23 @@
         }
         if (shot.life > 48 || shot.x > w + 20) shot = null;
       }
-      pulses.forEach((born) => {
-        const age = (now - born) / 900;
+      pulses.forEach((pulse) => {
+        const life = 900 + pulse.strength * 120;
+        const age = (now - pulse.t) / life;
         if (age < 0 || age > 1) return;
         const ease = 1 - (1 - age) * (1 - age);
-        const alpha = (1 - age) * 0.72;
+        const alpha = Math.min(0.9, (1 - age) * 0.62 * pulse.strength);
+        const reach = 0.12 + pulse.strength * 0.05;
         ctx.save();
         ctx.globalCompositeOperation = "lighter";
-        ctx.lineWidth = 14 * (1 - age) + 1;
+        ctx.lineWidth = (12 + pulse.strength * 4) * (1 - age) + 1;
         ctx.strokeStyle = `rgba(${topTint[0]},${topTint[1]},${topTint[2]},${alpha})`;
         ctx.beginPath();
-        ctx.ellipse(w * 0.5, film.top - ease * h * 0.16, w * (0.16 + ease * 0.62), 16 + ease * 48, 0, 0, Math.PI * 2);
+        ctx.ellipse(w * 0.5, film.top - ease * h * reach, w * (0.14 + ease * 0.7), 14 + ease * 42 * pulse.strength, 0, 0, Math.PI * 2);
         ctx.stroke();
-        ctx.lineWidth = 12 * (1 - age) + 1;
         ctx.strokeStyle = `rgba(${botTint[0]},${botTint[1]},${botTint[2]},${alpha})`;
         ctx.beginPath();
-        ctx.ellipse(w * 0.5, film.bot + ease * h * 0.16, w * (0.16 + ease * 0.62), 16 + ease * 48, 0, 0, Math.PI * 2);
+        ctx.ellipse(w * 0.5, film.bot + ease * h * reach, w * (0.14 + ease * 0.7), 14 + ease * 42 * pulse.strength, 0, 0, Math.PI * 2);
         ctx.stroke();
         ctx.restore();
       });

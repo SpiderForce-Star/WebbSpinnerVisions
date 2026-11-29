@@ -177,7 +177,7 @@ def main():
               videoTop: document.getElementById('intro-video').getBoundingClientRect().top,
               videos: document.querySelectorAll('#intro video').length,
               serviceTop: document.getElementById('intro-service').getBoundingClientRect().top,
-              videoBottom: (window.innerHeight + Math.min(window.innerHeight, window.innerWidth * 9 / 16)) / 2
+              videoBottom: (window.innerHeight + Math.min(window.innerHeight, window.innerWidth * 816 / 1104)) / 2
             })"""
         )
         if portrait["fit"] != "contain":
