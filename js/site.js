@@ -55,7 +55,7 @@
     "Website Design & Development",
     "Website Hosting Setup",
   ];
-  const INTRO_CUES = [0, 8.2, 15.4, 22.6, 29.4];
+  const INTRO_CUES = [0, 9.84, 16.68, 22.79, 28.75];
 
   function initIntro() {
     const intro = $("#intro");
@@ -227,11 +227,13 @@
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const portrait = window.matchMedia("(max-width: 900px) and (orientation: portrait)");
     const BEATS = [
-      { t: 3.5, strength: 1.85 },
-      { t: 6.21, strength: 1.25 },
-      { t: 11.8, strength: 1 },
-      { t: 18.8, strength: 1 },
-      { t: 25.8, strength: 1 },
+      { t: 0.73, strength: 1.15 },
+      { t: 1.93, strength: 1.25 },
+      { t: 20.8, strength: 1.3 },
+    ];
+    const TRIPLES = [
+      { t: 3.14, strengths: [1.15, 1.95, 1.3], step: 170, lives: [280, 480, 300] },
+      { t: 4.41, strengths: [1.1, 1.75, 1.2], step: 170, lives: [280, 440, 300] },
     ];
     const clouds = [
       { x: 0.12, y: 0.1, rx: 0.58, ry: 0.3, color: [128, 22, 40], a: 0.7, drift: 0.000016, depth: 0.35 },
@@ -281,8 +283,10 @@
     let botTint = [176, 42, 52];
     let sampleTick = 0;
     const pulses = [];
+    const pending = [];
     let lastPulse = 0;
     let beatIndex = 0;
+    let tripleIndex = 0;
     let lastVt = 0;
     let shot = null;
     let nextShot = 3200;
@@ -291,12 +295,19 @@
     let running = true;
     let hidden = document.hidden;
 
-    const pulse = (strength = 1) => {
+    const pulse = (strength = 1, life) => {
       if (reduced) return;
       const now = performance.now();
-      if (now - lastPulse < 420) return;
+      if (!life && now - lastPulse < 360) return;
       lastPulse = now;
-      pulses.push({ t: now, strength });
+      pulses.push({ t: now, strength, life: life || 820 + strength * 70 });
+    };
+    const burst = (spec) => {
+      if (reduced) return;
+      const now = performance.now();
+      spec.strengths.forEach((strength, i) => {
+        pending.push({ at: now + i * spec.step, strength, life: spec.lives[i] });
+      });
     };
     const resize = () => {
       const parent = canvas.parentElement;
@@ -347,16 +358,23 @@
       if (vt + 0.05 < lastVt) {
         const next = BEATS.findIndex((b) => b.t > vt);
         beatIndex = next < 0 ? BEATS.length : next;
+        const nextTriple = TRIPLES.findIndex((b) => b.t > vt);
+        tripleIndex = nextTriple < 0 ? TRIPLES.length : nextTriple;
       }
       const jumped = vt - lastVt > 0.8;
       lastVt = vt;
       if (jumped) {
         while (beatIndex < BEATS.length && vt >= BEATS[beatIndex].t) beatIndex += 1;
+        while (tripleIndex < TRIPLES.length && vt >= TRIPLES[tripleIndex].t) tripleIndex += 1;
         return;
       }
       while (beatIndex < BEATS.length && vt >= BEATS[beatIndex].t) {
         pulse(BEATS[beatIndex].strength);
         beatIndex += 1;
+      }
+      while (tripleIndex < TRIPLES.length && vt >= TRIPLES[tripleIndex].t) {
+        burst(TRIPLES[tripleIndex]);
+        tripleIndex += 1;
       }
     };
     const blob = (cx, cy, rx, ry, color, alpha) => {
@@ -380,11 +398,17 @@
         sampleTick += 1;
         if (sampleTick % 10 === 0) sampleEdges();
         syncBeats();
+        for (let i = pending.length - 1; i >= 0; i -= 1) {
+          if (now >= pending[i].at) {
+            pulses.push(pending[i].strength ? { t: pending[i].at, strength: pending[i].strength, life: pending[i].life } : pending[i]);
+            pending.splice(i, 1);
+          }
+        }
       }
       const film = filmBand();
       let bloom = 0;
       for (let i = pulses.length - 1; i >= 0; i -= 1) {
-        const age = (now - pulses[i].t) / (900 + pulses[i].strength * 120);
+        const age = (now - pulses[i].t) / (pulses[i].life || 900);
         if (age > 1) { pulses.splice(i, 1); continue; }
         bloom = Math.max(bloom, (1 - age) * Math.min(pulses[i].strength, 1.55));
       }
@@ -485,7 +509,7 @@
         if (shot.life > 48 || shot.x > w + 20) shot = null;
       }
       pulses.forEach((pulse) => {
-        const life = 900 + pulse.strength * 120;
+        const life = pulse.life || 900;
         const age = (now - pulse.t) / life;
         if (age < 0 || age > 1) return;
         const ease = 1 - (1 - age) * (1 - age);
