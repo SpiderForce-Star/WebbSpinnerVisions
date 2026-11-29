@@ -515,7 +515,7 @@ def intro_html() -> str:
     </div>
     <p id="intro-title" class="intro-wordmark"><span class="metal">WEBB SPINNER</span><span class="filament-text">VISIONS</span></p>
     <div class="intro-stage">
-      <video id="intro-video" class="intro-video" autoplay playsinline webkit-playsinline preload="metadata" poster="assets/film-poster.jpg" data-src="videos/wsv-world-video.mp4?v=20261129r11" aria-label="Webb Spinner Visions studio film"></video>
+      <video id="intro-video" class="intro-video" autoplay playsinline webkit-playsinline preload="metadata" poster="assets/film-poster.jpg" data-src="videos/wsv-world-video.mp4?v=20261129r12" aria-label="Webb Spinner Visions studio film"></video>
     </div>
     <div class="intro-shade" aria-hidden="true"></div>
     <div class="intro-ui">
@@ -1258,7 +1258,7 @@ Studio site for [webbspinnervisions.net](https://webbspinnervisions.net) — Git
 
 Option A look: void black, chrome type, a single red filament, the spider web as structure. Static HTML, CSS, and JS. The homepage is advertising, with a full-screen studio-film intro on the first view of a session. Website samples live on `work.html`. Promotional videos live on `video.html`. Logo and animation live on `logo.html`. Hosting setup lives on `hosting.html`. AI consulting for company operations is `ai.html`. `services.html` and `marketing.html` redirect home. On a phone in portrait the intro keeps the full film frame and fills the space around it with a retro nebula and starfield. A few web strands stay as a faint accent. Portrait does not play a second video.
 
-The intro uses `videos/wsv-world-video.mp4` (the walk into the entrance film) with a cinematic drum-and-string bed. The framed film on the homepage uses `videos/wsv-globe-hero.mp4`, the red spider with the gold globe. Both are fast-start H.264. The hero stays muted until the intro has finished.
+The intro uses `videos/wsv-world-video.mp4` (the walk into the entrance film) with a cinematic trailer score: string harmony, a horn theme, and a tutti climax. The framed film on the homepage uses `videos/wsv-globe-hero.mp4`, the red spider with the gold globe. Both are fast-start H.264. The hero stays muted until the intro has finished.
 
 ```
 python scripts/build_site.py
