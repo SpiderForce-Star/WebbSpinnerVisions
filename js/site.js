@@ -93,6 +93,11 @@
     arm(video);
     video.loop = false;
     video.muted = false;
+    const hero = $("#hero-video");
+    if (hero) {
+      hero.pause();
+      hero.muted = true;
+    }
     video.defaultMuted = false;
 
     const sparks = initIntroSparks(video);
@@ -598,8 +603,14 @@
     };
     icon();
     muteBtn.addEventListener("click", () => {
+      const intro = $("#intro-video");
+      const introOpen = $("#intro") && !document.documentElement.classList.contains("intro-done");
+      if (introOpen) return;
       video.muted = !video.muted;
-      if (!video.muted) play();
+      if (!video.muted) {
+        if (intro && !intro.paused) intro.pause();
+        play();
+      }
       icon();
     });
   }
