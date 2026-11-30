@@ -122,8 +122,27 @@ def main():
         for word in ("Discovery", "Pilot", "Rollout", "Workflow automation", "Cost tracking", "Document handling"):
             if word not in ai_text:
                 ISSUES.append(f"ai page missing {word!r}")
-        if "Ascent" in ai_text or "restaurant" in ai_text.lower():
-            ISSUES.append("ai page names a client or a restaurant")
+        if "Ascent" in ai_text:
+            ISSUES.append("Ascent named on the AI page")
+        case = d.locator("#rouxs").inner_text()
+        case_folded = case.casefold()
+        for need in (
+            "roux's creole cafe",
+            "case study",
+            "website preview",
+            "gallatin",
+        ):
+            if need not in case_folded:
+                ISSUES.append(f"rouxs case study missing {need!r}")
+        for bad in ("Christopher", "Woodmore", "Ascent", "$", "%"):
+            if bad in case:
+                ISSUES.append(f"rouxs case study has {bad!r}")
+        d.goto(f"{BASE}/video.html", wait_until="domcontentloaded")
+        video_text = d.locator("main").inner_text()
+        if "Roux's Creole Cafe: restaurant promo" not in video_text:
+            ISSUES.append("video page missing Roux's promo title")
+        if "fill tables" in video_text or "stop the scroll" in video_text:
+            ISSUES.append("video page still promises results")
         d.goto(f"{BASE}/films.html", wait_until="domcontentloaded")
         d.wait_for_timeout(400)
         if not d.url.endswith("video.html"):

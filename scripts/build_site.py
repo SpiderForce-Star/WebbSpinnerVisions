@@ -36,7 +36,7 @@ FILMS = [
     ("TqUbd7HyNUo", "COMMERCIAL", "Commercial Brand Video", "High-impact commercial work made to win attention and drive leads."),
     ("YuyJKJcaPGY", "LIFESTYLE", "Lifestyle Brand Video", "Craft and atmosphere that sell the outcome, not just the product."),
     ("lxCcSFwQG7E", "TRANSFORM", "Before & After Showcase", "Transformation film for service businesses and local brands."),
-    ("Ga7R0sbnzpc", "HOSPITALITY", "Restaurant Video", "Food, room, and brand energy — built to stop the scroll and fill tables."),
+    ("Ga7R0sbnzpc", "HOSPITALITY", "Roux's Creole Cafe: restaurant promo", "A short promo made for social media.", "rouxs-promo"),
     ("7nM4UF3J6TQ", "CUSTOM", "Custom Vehicle Video", "Cinematic reveal and detail film for custom builds and specialty shops."),
     ("_mEvE69qwjY", "BRAND", "WSV Animation", "Animated logo motion for website heroes and social pins."),
 ]
@@ -286,13 +286,19 @@ def work_card(
     text: str,
     *,
     preview: bool = False,
+    external: bool = True,
+    go_label: str | None = None,
 ) -> str:
-    go = "View preview →" if preview else "Visit live site →"
+    if go_label:
+        go = go_label
+    else:
+        go = "View preview →" if preview else "Visit live site →"
     shot = f'<img src="{img}" alt="{esc(alt)}" width="1440" height="900" loading="lazy" decoding="async">'
     if preview:
         shot = f'<div class="browser-shot"><span class="preview-flag">Preview</span>{shot}</div>'
+    attrs = ' target="_blank" rel="noopener noreferrer"' if external else ""
     return f"""
-        <a class="work-card" href="{url}" target="_blank" rel="noopener noreferrer">
+        <a class="work-card" href="{url}"{attrs}>
           <div class="browser">
             <div class="browser-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="browser-url">{esc(domain)}</span></div>
             {shot}
@@ -306,9 +312,10 @@ def work_card(
         </a>"""
 
 
-def film_card(vid: str, kicker: str, title: str, text: str) -> str:
+def film_card(vid: str, kicker: str, title: str, text: str, anchor: str = "") -> str:
+    ident = f' id="{esc(anchor)}"' if anchor else ""
     return f"""
-        <button class="film-card" type="button" data-youtube="{vid}" data-title="{esc(title)}">
+        <button class="film-card" type="button"{ident} data-youtube="{vid}" data-title="{esc(title)}">
           <span class="film-thumb">
             <img src="https://img.youtube.com/vi/{vid}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
             <span class="play-mark" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
@@ -495,7 +502,7 @@ WORK_CARDS = (
         "Weddings, festivals, and a working calendar for a family-owned Tennessee venue.",
     )
     + work_card(
-        "https://spiderforce-star.github.io/Roux-s/preview/",
+        "ai.html#rouxs",
         "Roux's Creole Cafe",
         "assets/work/rouxs-home.jpg",
         "Roux's Creole Cafe homepage — Gallatin restaurant, menu, hours, and food truck",
@@ -503,6 +510,8 @@ WORK_CARDS = (
         "Roux's Creole Cafe",
         "Menu-first hospitality site — hours, food truck, and a path to order.",
         preview=True,
+        external=False,
+        go_label="Case study →",
     )
 )
 
@@ -515,7 +524,7 @@ def intro_html() -> str:
     </div>
     <p id="intro-title" class="intro-wordmark"><span class="metal">WEBB SPINNER</span><span class="filament-text">VISIONS</span></p>
     <div class="intro-stage">
-      <video id="intro-video" class="intro-video" autoplay playsinline webkit-playsinline preload="metadata" poster="assets/film-poster.jpg" data-src="videos/wsv-world-video.mp4?v=20261129r14" aria-label="Webb Spinner Visions studio film"></video>
+      <video id="intro-video" class="intro-video" autoplay playsinline webkit-playsinline preload="metadata" poster="assets/film-poster.jpg" data-src="videos/wsv-world-video.mp4?v=20261129r17" aria-label="Webb Spinner Visions studio film"></video>
     </div>
     <div class="intro-shade" aria-hidden="true"></div>
     <div class="intro-ui">
@@ -551,7 +560,7 @@ def home() -> None:
         <div class="hero-media">
           <img class="hero-poster" src="assets/globe-poster.jpg" alt="" width="1280" height="720" decoding="async">
           <video id="hero-video" class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="none" poster="assets/globe-poster.jpg" aria-label="Webb Spinner Visions cinematic brand film">
-            <source src="videos/wsv-globe-hero.mp4?v=20261129r9" type="video/mp4">
+            <source src="videos/wsv-globe-hero.mp4?v=20261129r17" type="video/mp4">
           </video>
           <button class="mute-btn" id="mute-btn" type="button" aria-label="Unmute film" aria-pressed="true">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3 3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4 9.91 6.09 12 8.18V4z"/></svg>
@@ -930,6 +939,25 @@ def ai() -> None:
       </div>
     </section>
 
+    <section class="section" id="rouxs" aria-labelledby="rouxs-heading">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">Case study</p>
+          <h2 id="rouxs-heading">Roux's Creole Cafe</h2>
+          <p class="lede">An established Creole restaurant in Gallatin, Tennessee. Po'boys, gumbo, and beignets.</p>
+        </header>
+        <div class="prose">
+          <p>Roux's Creole Cafe is a successful local restaurant. Day-to-day operations run with an AI assistant, set up with guidance from Webb Spinner Visions.</p>
+          <p>The assistant is for ordinary work. Examples of what this kind of setup handles include daily operations, scheduling and reminders, drafting posts and messages, and organizing information.</p>
+          <p>Webb Spinner Visions also made the website preview and a short promo for the restaurant.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://spiderforce-star.github.io/Roux-s/preview/" target="_blank" rel="noopener noreferrer">Website preview</a>
+          <a class="btn btn-ghost" href="video.html#rouxs-promo">Roux's Creole Cafe: restaurant promo</a>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="contact">
       <div class="wrap-narrow">
         <header class="section-head center">
@@ -973,8 +1001,8 @@ def video() -> None:
             <h3>Bottom View Farm: Apple Cider Fest promo</h3>
           </div>
           <div class="portrait-frame">
-            <video id="video-bvf-promo" controls muted playsinline webkit-playsinline preload="metadata" poster="assets/bvf-promo-poster.jpg?v=20261129r16" width="768" height="1168" aria-label="Bottom View Farm: Apple Cider Fest promo">
-              <source src="videos/bottom-view-farm.mp4?v=20261129r16" type="video/mp4">
+            <video id="video-bvf-promo" controls muted playsinline webkit-playsinline preload="metadata" poster="assets/bvf-promo-poster.jpg?v=20261129r17" width="768" height="1168" aria-label="Bottom View Farm: Apple Cider Fest promo">
+              <source src="videos/bottom-view-farm.mp4?v=20261129r17" type="video/mp4">
             </video>
           </div>
           <div class="film-body">
@@ -1124,12 +1152,25 @@ def logo() -> None:
               <h3>Concept piece: 3D industrial logo reveal for ACI Building Systems</h3>
             </div>
             <div class="logo-reveal-frame">
-              <video id="logo-aci-reveal" controls muted playsinline webkit-playsinline preload="metadata" poster="assets/logo-aci-concept-poster.jpg?v=20261129r15" width="720" height="720" aria-label="Concept piece: 3D industrial logo reveal for ACI Building Systems">
-                <source src="videos/logo-aci-concept.mp4?v=20261129r15" type="video/mp4">
+              <video id="logo-aci-reveal" controls muted playsinline webkit-playsinline preload="metadata" poster="assets/logo-aci-concept-poster.jpg?v=20261129r17" width="720" height="720" aria-label="Concept piece: 3D industrial logo reveal for ACI Building Systems">
+                <source src="videos/logo-aci-concept.mp4?v=20261129r17" type="video/mp4">
               </video>
             </div>
             <div class="film-body">
               <p>Practice concept animation, shared with ACI. Not a client project.</p>
+            </div>
+          </article>
+          <article class="logo-reveal-card">
+            <div class="film-body">
+              <h3>Concept piece: Webb Spinner Visions forest spider logo reveal</h3>
+            </div>
+            <div class="wide-frame">
+              <video id="logo-spider-reveal" controls muted playsinline webkit-playsinline preload="metadata" poster="assets/logo-spider-concept-poster.jpg?v=20261129r17" width="1280" height="720" aria-label="Concept piece: Webb Spinner Visions forest spider logo reveal">
+                <source src="videos/logo-spider-concept.mp4?v=20261129r17" type="video/mp4">
+              </video>
+            </div>
+            <div class="film-body">
+              <p>Original AI-generated concept animation for our own brand. Not a client project.</p>
             </div>
           </article>
           <article class="logo-reveal-card portrait-card">
@@ -1137,8 +1178,8 @@ def logo() -> None:
               <h3>Bottom View Farm: animated logo reveal</h3>
             </div>
             <div class="portrait-frame">
-              <video id="logo-bvf-reveal" controls muted playsinline webkit-playsinline preload="metadata" poster="assets/bvf-logo-poster.jpg?v=20261129r16" width="768" height="1168" aria-label="Bottom View Farm: animated logo reveal">
-                <source src="videos/bottom-view-farm.mp4?v=20261129r16" type="video/mp4">
+              <video id="logo-bvf-reveal" controls muted playsinline webkit-playsinline preload="metadata" poster="assets/bvf-logo-poster.jpg?v=20261129r17" width="768" height="1168" aria-label="Bottom View Farm: animated logo reveal">
+                <source src="videos/bottom-view-farm.mp4?v=20261129r17" type="video/mp4">
               </video>
             </div>
             <div class="film-body">
@@ -1302,7 +1343,7 @@ def main() -> None:
 
 Studio site for [webbspinnervisions.net](https://webbspinnervisions.net) — GitHub Pages from `main`, `CNAME` preserved.
 
-Option A look: void black, chrome type, a single red filament, the spider web as structure. Static HTML, CSS, and JS. The homepage is advertising, with a full-screen studio-film intro on the first view of a session. Website samples live on `work.html`. Promotional videos live on `video.html`. Logo and animation live on `logo.html`, including a practice concept logo reveal for ACI Building Systems (shared with ACI, not a client project) and a Bottom View Farm logo reveal. The Bottom View Farm promo is also on `video.html`. Hosting setup lives on `hosting.html`. AI consulting for company operations is `ai.html`. `services.html` and `marketing.html` redirect home. On a phone in portrait the intro keeps the full film frame and fills the space around it with a retro nebula and starfield. A few web strands stay as a faint accent. Portrait does not play a second video.
+Option A look: void black, chrome type, a single red filament, the spider web as structure. Static HTML, CSS, and JS. The homepage is advertising, with a full-screen studio-film intro on the first view of a session. Website samples live on `work.html`. Promotional videos live on `video.html`. Logo and animation live on `logo.html`, including a practice concept logo reveal for ACI Building Systems (shared with ACI, not a client project), an original forest-spider concept for the studio's own brand, and a Bottom View Farm logo reveal. The Bottom View Farm promo is also on `video.html`. Hosting setup lives on `hosting.html`. AI consulting for company operations is `ai.html`, including a Roux's Creole Cafe case study. `services.html` and `marketing.html` redirect home. On a phone in portrait the intro keeps the full film frame and fills the space around it with a retro nebula and starfield. A few web strands stay as a faint accent. Portrait does not play a second video.
 
 The intro uses `videos/wsv-world-video.mp4` (the walk into the entrance film) with a cinematic trailer score: a varied horn theme that turns when the woman is fully in frame, louder drums, and a continuous tutti climax. The framed film on the homepage uses `videos/wsv-globe-hero.mp4`, the red spider with the gold globe. Both are fast-start H.264. The hero stays muted until the intro has finished.
 
