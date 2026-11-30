@@ -55,7 +55,8 @@
     "Website Design & Development",
     "Website Hosting Setup",
   ];
-  const INTRO_CUES = [0, 9.84, 16.68, 22.79, 28.75];
+  // Same spacing as the entrance film, scaled to wsv-globe-hero.mp4 (26.67s).
+  const INTRO_CUES = [0, 7.59, 12.86, 17.57, 22.17];
 
   function initIntro() {
     const intro = $("#intro");

@@ -44,7 +44,7 @@ def check_page(page, label, expect_video=False, mobile=False):
                   loop: v.loop,
                   playsInline: v.playsInline,
                   autoplay: v.autoplay,
-                  hasSource: !!v.querySelector('source[src*="wsv-globe-hero"]')
+                  hasSource: !!v.querySelector('source[src*="wsv-world-video"]')
                 })"""
             )
             if not tag["muted"] or not tag["loop"] or not tag["playsInline"] or not tag["hasSource"]:
@@ -177,7 +177,7 @@ def main():
               videoTop: document.getElementById('intro-video').getBoundingClientRect().top,
               videos: document.querySelectorAll('#intro video').length,
               serviceTop: document.getElementById('intro-service').getBoundingClientRect().top,
-              videoBottom: (window.innerHeight + Math.min(window.innerHeight, window.innerWidth * 816 / 1104)) / 2
+              videoBottom: (window.innerHeight + Math.min(window.innerHeight, window.innerWidth * 720 / 1280)) / 2
             })"""
         )
         if portrait["fit"] != "contain":
