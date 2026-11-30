@@ -934,12 +934,10 @@ main { padding-top: var(--nav-h); }
 }
 .logo-reveal-card .film-body h3 { font-size: 1.15rem; line-height: 1.3; }
 .logo-reveal-frame,
-.wide-frame,
 .portrait-frame {
   background: #000;
 }
 .logo-reveal-frame { aspect-ratio: 1 / 1; }
-.wide-frame { aspect-ratio: 16 / 9; width: 100%; }
 .portrait-card { width: min(100%, 368px); }
 .portrait-frame {
   aspect-ratio: 768 / 1168;
@@ -947,7 +945,6 @@ main { padding-top: var(--nav-h); }
   max-height: 560px;
 }
 .logo-reveal-frame video,
-.wide-frame video,
 .portrait-frame video {
   display: block;
   width: 100%;
