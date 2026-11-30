@@ -515,7 +515,7 @@ def intro_html() -> str:
     </div>
     <p id="intro-title" class="intro-wordmark"><span class="metal">WEBB SPINNER</span><span class="filament-text">VISIONS</span></p>
     <div class="intro-stage">
-      <video id="intro-video" class="intro-video" autoplay playsinline webkit-playsinline preload="metadata" poster="assets/film-poster.jpg" data-src="videos/wsv-world-video.mp4?v=20261129r14" aria-label="Webb Spinner Visions studio film"></video>
+      <video id="intro-video" class="intro-video" autoplay playsinline webkit-playsinline preload="metadata" poster="assets/globe-poster.jpg" data-src="videos/wsv-globe-hero.mp4?v=20261130r1" aria-label="Webb Spinner Visions cinematic brand film"></video>
     </div>
     <div class="intro-shade" aria-hidden="true"></div>
     <div class="intro-ui">
@@ -549,9 +549,9 @@ def home() -> None:
           <p class="hero-note">Launch $700 · Grow $1,250 · Heavy $2,000. AI consulting is scoped after discovery. The film in the frame is studio work.</p>
         </div>
         <div class="hero-media">
-          <img class="hero-poster" src="assets/globe-poster.jpg" alt="" width="1280" height="720" decoding="async">
-          <video id="hero-video" class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="none" poster="assets/globe-poster.jpg" aria-label="Webb Spinner Visions cinematic brand film">
-            <source src="videos/wsv-globe-hero.mp4?v=20261129r9" type="video/mp4">
+          <img class="hero-poster" src="assets/film-poster.jpg" alt="" width="1104" height="816" decoding="async">
+          <video id="hero-video" class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="none" poster="assets/film-poster.jpg" aria-label="Webb Spinner Visions studio film">
+            <source src="videos/wsv-world-video.mp4?v=20261130r1" type="video/mp4">
           </video>
           <button class="mute-btn" id="mute-btn" type="button" aria-label="Unmute film" aria-pressed="true">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3 3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4 9.91 6.09 12 8.18V4z"/></svg>
@@ -651,7 +651,7 @@ def home() -> None:
         description="Nashville studio. AI consulting for company operations, websites you own, logo and animation, and promotional video. Launch $700, Grow $1,250, Heavy $2,000.",
         active="index.html",
         body=body,
-        extra_head=ORG_JSON + '\n  <link rel="preload" as="image" href="assets/film-poster.jpg" fetchpriority="high">',
+        extra_head=ORG_JSON + '\n  <link rel="preload" as="image" href="assets/globe-poster.jpg" fetchpriority="high">',
         extra_end=intro_html(),
         og_image=f"{SITE}/assets/hero-poster.jpg",
         og_alt="Still from the Webb Spinner Visions studio film",
@@ -1304,7 +1304,7 @@ Studio site for [webbspinnervisions.net](https://webbspinnervisions.net) — Git
 
 Option A look: void black, chrome type, a single red filament, the spider web as structure. Static HTML, CSS, and JS. The homepage is advertising, with a full-screen studio-film intro on the first view of a session. Website samples live on `work.html`. Promotional videos live on `video.html`. Logo and animation live on `logo.html`, including a practice concept logo reveal for ACI Building Systems (shared with ACI, not a client project) and a Bottom View Farm logo reveal. The Bottom View Farm promo is also on `video.html`. Hosting setup lives on `hosting.html`. AI consulting for company operations is `ai.html`. `services.html` and `marketing.html` redirect home. On a phone in portrait the intro keeps the full film frame and fills the space around it with a retro nebula and starfield. A few web strands stay as a faint accent. Portrait does not play a second video.
 
-The intro uses `videos/wsv-world-video.mp4` (the walk into the entrance film) with a cinematic trailer score: a varied horn theme that turns when the woman is fully in frame, louder drums, and a continuous tutti climax. The framed film on the homepage uses `videos/wsv-globe-hero.mp4`, the red spider with the gold globe. Both are fast-start H.264. The hero stays muted until the intro has finished.
+The intro uses `videos/wsv-globe-hero.mp4`, the red spider with the gold globe. The framed film on the homepage uses `videos/wsv-world-video.mp4` (the walk into the entrance film) with a cinematic trailer score: a varied horn theme that turns when the woman is fully in frame, louder drums, and a continuous tutti climax. Both are fast-start H.264. The hero stays muted until the intro has finished.
 
 ```
 python scripts/build_site.py
