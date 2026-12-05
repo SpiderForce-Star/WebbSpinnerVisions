@@ -306,6 +306,48 @@ def work_card(
         </a>"""
 
 
+ROUXS_V = "20261205r1"
+ROUXS_URL = "https://rouxs-preview-intro.vercel.app"
+ROUXS_AGE = "Must be 21+. Please drink responsibly."
+
+
+def rouxs_film(video_id: str, title: str, text: str, poster: str, *, promo: bool = False) -> str:
+    """Roux's entrance film. Wide screens use the 16:9 cut. A portrait phone uses the 9:16 cut.
+    The player does not autoplay. The age line stays with the film because it shows alcohol.
+    """
+    cls = "logo-reveal-card orient-card promo-lead" if promo else "logo-reveal-card orient-card"
+    age_id = f"{video_id}-age"
+    land_poster = f"assets/{poster}-16x9.jpg?v={ROUXS_V}"
+    port_poster = f"assets/{poster}-9x16.jpg?v={ROUXS_V}"
+    land_src = f"videos/rouxs-intro-16x9.mp4?v={ROUXS_V}"
+    port_src = f"videos/rouxs-intro-9x16.mp4?v={ROUXS_V}"
+    return f"""
+        <article class="{cls}" id="{video_id}">
+          <div class="film-body">
+            <h3>{esc(title)}</h3>
+          </div>
+          <div class="orient-frame">
+            <video id="{video_id}-video" class="orient-video" controls muted playsinline webkit-playsinline preload="metadata" poster="{land_poster}" width="1280" height="720" data-orient data-poster-landscape="{land_poster}" data-poster-portrait="{port_poster}" aria-describedby="{age_id}" aria-label="{esc(title)}">
+              <source src="{port_src}" type="video/mp4" media="(max-width: 900px) and (orientation: portrait)">
+              <source src="{land_src}" type="video/mp4">
+            </video>
+          </div>
+          <script>
+            (function () {{
+              var frame = document.currentScript.previousElementSibling;
+              var v = frame && frame.querySelector("video");
+              if (!v) return;
+              if (window.matchMedia("(max-width: 900px) and (orientation: portrait)").matches && v.dataset.posterPortrait)
+                v.poster = v.dataset.posterPortrait;
+            }})();
+          </script>
+          <div class="film-body">
+            <p>{esc(text)}</p>
+            <p id="{age_id}" class="age-note">{ROUXS_AGE}</p>
+          </div>
+        </article>"""
+
+
 def film_card(vid: str, kicker: str, title: str, text: str) -> str:
     return f"""
         <button class="film-card" type="button" data-youtube="{vid}" data-title="{esc(title)}">
@@ -386,6 +428,8 @@ def page(
     try {
       if (matchMedia("(prefers-reduced-motion: reduce)").matches || sessionStorage.getItem("wsv-intro") === "seen")
         document.documentElement.classList.add("intro-done");
+      if (matchMedia("(max-width: 900px) and (orientation: portrait)").matches)
+        document.documentElement.classList.add("film-portrait");
     } catch (e) {}
   </script>
   __EXTRA_HEAD__
@@ -495,14 +539,13 @@ WORK_CARDS = (
         "Weddings, festivals, and a working calendar for a family-owned Tennessee venue.",
     )
     + work_card(
-        "https://spiderforce-star.github.io/Roux-s/preview/",
-        "Roux's Creole Cafe",
+        ROUXS_URL,
+        "rouxs-preview-intro.vercel.app",
         "assets/work/rouxs-home.jpg",
-        "Roux's Creole Cafe homepage — Gallatin restaurant, menu, hours, and food truck",
-        "Preview · Gallatin, TN",
+        "Roux's Creole Cafe homepage — from-scratch Creole cooking in downtown Gallatin, with menu, hours, and the deck",
+        "Grow / custom · Gallatin, TN",
         "Roux's Creole Cafe",
-        "Menu-first hospitality site — hours, food truck, and a path to order.",
-        preview=True,
+        "From-scratch Creole cooking in downtown Gallatin — menu, hours, the deck, and a path to order.",
     )
 )
 
@@ -779,7 +822,7 @@ def work() -> None:
     page(
         filename="work.html",
         title="Website Samples | Webb Spinner Visions",
-        description="Live website samples by Webb Spinner Visions: One World Steel, Barn Central, Bottom View Farm, and Roux's Creole Cafe (preview).",
+        description="Live website samples by Webb Spinner Visions: One World Steel, Barn Central, Bottom View Farm, and Roux's Creole Cafe in Gallatin.",
         active="work.html",
         body=body,
         og_image=f"{SITE}/assets/work/oneworldsteel-home.jpg",
@@ -981,6 +1024,13 @@ def video() -> None:
             <p>Logo animation flowing into a fall-festival promo, 30 s vertical.</p>
           </div>
         </article>
+        {rouxs_film(
+            "rouxs-promo",
+            "Roux's Creole Cafe: entrance film",
+            "Entrance film for Roux's Creole Cafe in downtown Gallatin — the mark, the menu, and the room. 49 s.",
+            "rouxs-promo-poster",
+            promo=True,
+        )}
         <div class="film-grid">{cards}</div>
         <p class="note">More on <a href="https://www.youtube.com/@WebbSpinnerVideos" target="_blank" rel="noopener noreferrer">YouTube</a>.</p>
       </div>
@@ -1145,6 +1195,12 @@ def logo() -> None:
               <p>Logo animation flowing into a fall-festival promo, 30 s vertical.</p>
             </div>
           </article>
+          {rouxs_film(
+              "rouxs-logo",
+              "Roux's Creole Cafe: animated logo reveal",
+              "Animated fleur-de-lis opening the entrance film for Roux's Creole Cafe in Gallatin. 49 s.",
+              "rouxs-logo-poster",
+          )}
         </div>
       </div>
     </section>
@@ -1302,7 +1358,7 @@ def main() -> None:
 
 Studio site for [webbspinnervisions.net](https://webbspinnervisions.net) — GitHub Pages from `main`, `CNAME` preserved.
 
-Option A look: void black, chrome type, a single red filament, the spider web as structure. Static HTML, CSS, and JS. The homepage is advertising, with a full-screen studio-film intro on the first view of a session. Website samples live on `work.html`. Promotional videos live on `video.html`. Logo and animation live on `logo.html`, including a practice concept logo reveal for ACI Building Systems (shared with ACI, not a client project) and a Bottom View Farm logo reveal. The Bottom View Farm promo is also on `video.html`. Hosting setup lives on `hosting.html`. AI consulting for company operations is `ai.html`. `services.html` and `marketing.html` redirect home. On a phone in portrait the intro keeps the full film frame and fills the space around it with a retro nebula and starfield. A few web strands stay as a faint accent. Portrait does not play a second video.
+Option A look: void black, chrome type, a single red filament, the spider web as structure. Static HTML, CSS, and JS. The homepage is advertising, with a full-screen studio-film intro on the first view of a session. Website samples live on `work.html`, including Roux's Creole Cafe in Gallatin. Promotional videos live on `video.html`. Logo and animation live on `logo.html`, including a practice concept logo reveal for ACI Building Systems (shared with ACI, not a client project), a Bottom View Farm logo reveal, and the Roux's Creole Cafe entrance film. The Bottom View Farm promo and the Roux's entrance film are also on `video.html`. Hosting setup lives on `hosting.html`. AI consulting for company operations is `ai.html`. `services.html` and `marketing.html` redirect home. On a phone in portrait the intro keeps the full film frame and fills the space around it with a retro nebula and starfield. A few web strands stay as a faint accent. Portrait does not play a second video. The Roux's film uses its portrait cut on a portrait phone and its landscape cut on a wide screen, and it does not autoplay.
 
 The intro uses `videos/wsv-globe-hero.mp4`, the red spider with the gold globe. The framed film on the homepage uses `videos/wsv-world-video.mp4` (the walk into the entrance film) with a cinematic trailer score: a varied horn theme that turns when the woman is fully in frame, louder drums, and a continuous tutti climax. Both are fast-start H.264. The hero stays muted until the intro has finished.
 

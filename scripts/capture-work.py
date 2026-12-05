@@ -10,7 +10,7 @@ JOBS = [
     ("https://oneworldsteel.com/designer.html", "oneworldsteel-designer.png"),
     ("https://barn-central.vercel.app/", "barncentral-home.png"),
     ("https://bottomviewfarmtn.com/", "bottomview-home.png"),
-    ("https://spiderforce-star.github.io/Roux-s/preview/", "rouxs-home.png"),
+    ("https://rouxs-preview-intro.vercel.app/?nointro", "rouxs-home.png"),
 ]
 
 
@@ -24,7 +24,8 @@ def main():
         )
         page = context.new_page()
         page.add_init_script(
-            "window.localStorage && localStorage.setItem('wsv-theme','dark');"
+            """window.localStorage && localStorage.setItem('wsv-theme','dark');
+            try { sessionStorage.setItem('rouxsIntroSeen','1'); } catch (e) {}"""
         )
         for url, name in JOBS:
             dest = OUT / name
@@ -45,6 +46,14 @@ def main():
             # Barn Central's first screen is a letterboxed hero video (a Facebook
             # photo viewer baked into the file). The card still is the live page
             # just under that video, where the homepage copy and building sit.
+            if "rouxs-preview-intro" in url:
+                page.evaluate(
+                    """() => {
+                      const intro = document.getElementById('intro');
+                      if (intro) intro.remove();
+                      document.documentElement.classList.remove('intro-on', 'intro-portrait', 'intro-landscape');
+                    }"""
+                )
             if "barn-central.vercel.app" in url:
                 page.evaluate(
                     """() => {
