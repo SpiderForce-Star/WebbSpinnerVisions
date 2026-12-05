@@ -184,7 +184,7 @@ def form_html(
               <option value="Visual sales">Visual sales — logo, animation, video, cards</option>
               <option value="Software">Software / App development</option>
               <option value="AI consulting">AI consulting — company operations</option>
-              <option value="Hosting">Website hosting setup</option>
+              <option value="Hosting">Hosting setup (included with a website)</option>
               <option value="Not sure">Not sure yet — help me choose</option>
             </select>
           </label>
@@ -212,7 +212,7 @@ def packages_html() -> str:
               <li>One-page layout, up to 12 social photos</li>
               <li>Contact form to your email, social links</li>
               <li>Mobile-responsive</li>
-              <li>Self-host on your accounts</li>
+              <li>Hosting setup included, on your accounts</li>
               <li>Two revision rounds</li>
             </ul>
             <a class="btn btn-primary" href="contact.html?package=launch" data-package="launch">Select Launch</a>
@@ -226,7 +226,7 @@ def packages_html() -> str:
               <li>Animated hero from your social photos and logo — also pins on Facebook, Instagram, and X</li>
               <li>2–3 pages, custom scope for how they sell</li>
               <li>Photos pulled from your site and socials</li>
-              <li>Self-host on your accounts</li>
+              <li>Hosting setup included, on your accounts</li>
               <li>Two revision rounds</li>
             </ul>
             <a class="btn btn-steel" href="contact.html?package=grow" data-package="grow">Select Grow</a>
@@ -240,7 +240,7 @@ def packages_html() -> str:
               <li>Animated hero from social/site photos + logo</li>
               <li>5 pages at this rate</li>
               <li>Custom layout per page — menu, quote, gallery, events, services, about</li>
-              <li>Self-host on your accounts</li>
+              <li>Hosting setup included, on your accounts</li>
               <li>Two revision rounds</li>
             </ul>
             <a class="btn btn-steel" href="contact.html?package=heavy" data-package="heavy">Select Heavy</a>
@@ -271,7 +271,7 @@ def ownership_html() -> str:
         <ul class="own-list">
           <li><strong>You own 100%</strong> of the code, photos we place, and the video we make for you.</li>
           <li>The contact form lands in the <strong>inbox you already use</strong>.</li>
-          <li>We set hosting on <strong>your accounts</strong>. We are not a $25–$150/month hostage host.</li>
+          <li>Hosting setup is included. We set it on <strong>your accounts</strong>. We are not a $25–$150/month hostage host.</li>
           <li><strong>Deposits start the work.</strong> We do not begin on a handshake.</li>
         </ul>"""
 
@@ -485,7 +485,6 @@ def redirect(src: str, dest: str) -> None:
 
 ORG_JSON = """<script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-  {"@type":"Person","@id":"https://webbspinnervisions.net/#christopher","name":"Christopher Woodmore"},
   {"@type":["Organization","ProfessionalService"],
    "@id":"https://webbspinnervisions.net/#business",
    "name":"Webb Spinner Visions",
@@ -493,16 +492,15 @@ ORG_JSON = """<script type="application/ld+json">
    "logo":"https://webbspinnervisions.net/assets/brand/shield-mark.png",
    "image":"https://webbspinnervisions.net/assets/hero-poster.jpg",
    "email":"webbspinnervisions@gmail.com",
-   "founder":{"@id":"https://webbspinnervisions.net/#christopher"},
-   "description":"Nashville studio for websites you own and host yourself, brand film and animation, and AI consulting. Nationwide.",
+   "description":"Nashville studio for websites you own and host yourself. Hosting setup is included with every website package. Brand film, animation, and AI consulting. Nationwide.",
    "address":{"@type":"PostalAddress","addressLocality":"Nashville","addressRegion":"TN","addressCountry":"US"},
    "areaServed":{"@type":"Country","name":"United States"},
    "sameAs":["https://x.com/Webb__X","https://www.youtube.com/@WebbSpinnerVideos","https://www.facebook.com/profile.php?id=61572155061749","https://www.instagram.com/webbspinnervisions"],
    "priceRange":"$700–$2,000",
    "hasOfferCatalog":{"@type":"OfferCatalog","name":"Studio offers","itemListElement":[
-     {"@type":"Offer","name":"Launch Site","price":"700.00","priceCurrency":"USD","description":"One-page professional site. Photo or rotating social-photo hero. Deposit $150."},
-     {"@type":"Offer","name":"Grow Site","price":"1250.00","priceCurrency":"USD","description":"2–3 pages with animated hero from social photos and logo. Deposit $300."},
-     {"@type":"Offer","name":"Heavy Site","price":"2000.00","priceCurrency":"USD","description":"Five pages, custom layout per page, animated hero. Deposit $500."},
+     {"@type":"Offer","name":"Launch Site","price":"700.00","priceCurrency":"USD","description":"One-page professional site. Photo or rotating social-photo hero. Deposit $150. Hosting setup included."},
+     {"@type":"Offer","name":"Grow Site","price":"1250.00","priceCurrency":"USD","description":"2–3 pages with animated hero from social photos and logo. Deposit $300. Hosting setup included."},
+     {"@type":"Offer","name":"Heavy Site","price":"2000.00","priceCurrency":"USD","description":"Five pages, custom layout per page, animated hero. Deposit $500. Hosting setup included."},
      {"@type":"Offer","name":"AI consulting for company operations","description":"Workflows, reporting, cost tracking, document handling, internal assistants and bots, and process automation. Discovery, pilot, rollout. Scoped after discovery. No published menu price."}
    ]}
   }
@@ -540,7 +538,7 @@ WORK_CARDS = (
     )
     + work_card(
         ROUXS_URL,
-        "rouxs-preview-intro.vercel.app",
+        "Roux's Creole Cafe",
         "assets/work/rouxs-home.jpg",
         "Roux's Creole Cafe homepage — from-scratch Creole cooking in downtown Gallatin, with menu, hours, and the deck",
         "Grow / custom · Gallatin, TN",
@@ -664,13 +662,13 @@ def home() -> None:
           <a class="svc" href="websites.html">
             <span class="svc-kicker">Web</span>
             <h3>Website design &amp; development</h3>
-            <p>Launch $700, Grow $1,250, Heavy $2,000. You keep the code. Published prices, two revision rounds, hosting on your accounts.</p>
+            <p>Launch $700, Grow $1,250, Heavy $2,000. You keep the code. Published prices, two revision rounds, hosting setup included.</p>
             <span class="svc-go">See website builds →</span>
           </a>
           <a class="svc" href="hosting.html">
             <span class="svc-kicker">Ownership</span>
             <h3>Website hosting setup</h3>
-            <p>We set up hosting and the domain on accounts in your name. You own the site. We are not the monthly host.</p>
+            <p>Included with every website package. We set up hosting and the domain on accounts in your name. We are not the monthly host.</p>
             <span class="svc-go">See hosting setup →</span>
           </a>
         </div>
@@ -836,7 +834,7 @@ def websites() -> None:
       <div class="wrap">
         <p class="eyebrow">Website design &amp; development</p>
         <h1 class="display metal">Three packages. Published prices.</h1>
-        <p class="lede">Launch $700 · Grow $1,250 · Heavy $2,000. Photo hero on Launch. Animated hero on Grow and Heavy. Live samples are on the <a href="work.html">work page</a>. Hosting setup is on its <a href="hosting.html">own page</a>.</p>
+        <p class="lede">Launch $700 · Grow $1,250 · Heavy $2,000. Photo hero on Launch. Animated hero on Grow and Heavy. Live samples are on the <a href="work.html">work page</a>. Hosting setup is <a href="hosting.html">included with every package</a>.</p>
         <div class="btn-row">
           <a class="btn btn-primary" href="contact.html?package=launch" data-package="launch">Contact Us</a>
           <a class="btn btn-ghost" href="work.html">Website samples</a>
@@ -850,13 +848,13 @@ def websites() -> None:
         {ownership_html()}
         <div class="not-box">
           <h3>What Launch is</h3>
-          <p>Launch is a professional one-page with a still or slow-rotating social photos. It is a standard-profile launch. Grow is the step when you have more to show. Heavy is the five-page storefront.</p>
+          <p>Launch is a professional one-page. The hero is a still, or slow-rotating social photos. It is a standard-profile launch. Grow is the step when you have more to show. Heavy is the five-page storefront.</p>
         </div>
       </div>
     </section>
     <section class="section">
       <div class="wrap cta-band">
-        <p>Logo and animation, promotional video, and hosting on your own accounts are separate pages. Each package above links to the contact form with that package selected.</p>
+        <p>Logo and animation, and promotional video, are on their own pages. Hosting setup is included with every package above. Each package links to the contact form with that package selected.</p>
         <a class="btn btn-ghost" href="hosting.html">Hosting setup</a>
       </div>
     </section>
@@ -864,7 +862,7 @@ def websites() -> None:
     page(
         filename="websites.html",
         title="Website Design & Development | Launch $700 · Grow $1,250 · Heavy $2,000",
-        description="Website design and development. Launch one-page $700, Grow $1,250 with an animated hero, Heavy $2,000 for five pages. You host it. Nashville studio.",
+        description="Website design and development. Launch one-page $700, Grow $1,250 with an animated hero, Heavy $2,000 for five pages. Hosting setup included. You host it. Nashville studio.",
         active="websites.html",
         body=body,
         og_image=f"{SITE}/assets/work/barncentral-home.jpg",
@@ -907,7 +905,7 @@ def ai() -> None:
           <article class="offer">
             <span class="offer-num">03</span>
             <h3>Cost tracking</h3>
-            <p>Internal bots that watch cost and surface it. Christopher Woodmore has built this kind of system inside a company he works for. That company is not named here.</p>
+            <p>Internal bots that watch cost and surface it. The studio has built this kind of system inside a company it works for. That company is not named here.</p>
           </article>
           <article class="offer">
             <span class="offer-num">04</span>
@@ -933,7 +931,7 @@ def ai() -> None:
         <div class="prose">
           <p class="eyebrow">Where this comes from</p>
           <h2 id="from-heading">Where the operations work comes from.</h2>
-          <p>Christopher Woodmore has built AI bot systems for cost control and reporting inside a company he works for. Internal tools: they watch spend and surface it. That company is not named on this site.</p>
+          <p>The studio has built AI bot systems for cost control and reporting inside a company it works for. Internal tools: they watch spend and surface it. That company is not named on this site.</p>
           <p>That is the experience behind this offer. It is not a client roster, a results figure, or a certification. If a project needs proof we can stand behind in public, we will say so in the conversation. We will not invent it here.</p>
         </div>
         <figure>
@@ -1055,7 +1053,7 @@ def about() -> None:
       <div class="wrap">
         <p class="eyebrow">About</p>
         <h1 class="display metal">Nashville studio. Nationwide.</h1>
-        <p class="lede">Webb Spinner Visions is Christopher Woodmore’s studio. Websites you own, film and animation, and AI consulting. The through-line is the work has to close.</p>
+        <p class="lede">Webb Spinner Visions is a Nashville studio. Websites you own, film and animation, and AI consulting. The through-line is the work has to close.</p>
       </div>
     </header>
     <section class="section">
@@ -1067,8 +1065,8 @@ def about() -> None:
       <div class="wrap split">
         <div class="prose">
           <p>We started in video. We moved into websites. The studio now ships the storefront, the film, and practical AI — with a few different AI systems in the work, and with the owner in control of the accounts.</p>
-          <p>Package prices are on the <a href="websites.html">website page</a>. You get the code, the photos we place, any video we make, and hosting on your accounts.</p>
-          <p>The background that still shows up: decades in structural steel estimating, value engineering, and design-build sales. That is why the craft is about closing. On the AI side, Christopher has built bot systems for cost control and reporting inside a company he works for. That company is not named here.</p>
+          <p>Package prices are on the <a href="websites.html">website page</a>. You get the code, the photos we place, any video we make, and hosting setup on your accounts. Setup is included.</p>
+          <p>The background that still shows up: decades in structural steel estimating, value engineering, and design-build sales. That is why the craft is about closing. On the AI side, the studio has built bot systems for cost control and reporting inside a company it works for. That company is not named here.</p>
           <p>Special rates for veterans, charitable, and faith-based organizations, and for Tennessee residents in Sumner, Robertson, Macon, Wilson, and Trousdale counties. Deposits start the work.</p>
           <p class="btn-row">
             <a class="btn btn-primary" href="contact.html">Contact Us</a>
@@ -1088,8 +1086,8 @@ def about() -> None:
     """
     page(
         filename="about.html",
-        title="About Webb Spinner Visions | Christopher Woodmore, Nashville",
-        description="Christopher Woodmore’s Nashville studio. Websites you own, brand film, and AI consulting. Nationwide. The work has to close.",
+        title="About Webb Spinner Visions | Nashville studio",
+        description="Nashville studio. Websites you own, brand film, and AI consulting. Nationwide. The work has to close.",
         active="about.html",
         body=body,
         og_image=f"{SITE}/Metallic Header.jpg",
@@ -1260,7 +1258,7 @@ def hosting() -> None:
         </ol>
         <div class="not-box">
           <h3>What hosting setup is not</h3>
-          <p>A monthly plan from Webb Spinner Visions. A lock on your domain. A substitute for the website package itself — design and development are priced separately, at $700, $1,250, and $2,000.</p>
+          <p>It is not a monthly plan from Webb Spinner Visions, not a lock on your domain, and not a separate charge. Hosting setup is included with every website package. You keep the logins, and you can move hosts or hand them off at any time.</p>
         </div>
       </div>
     </section>
@@ -1268,7 +1266,7 @@ def hosting() -> None:
     page(
         filename="hosting.html",
         title="Website Hosting Setup | You own the domain — WSV",
-        description="Webb Spinner Visions sets up website hosting and your domain on accounts you own. You keep the code and the logins. Not a monthly host. Nashville studio.",
+        description="Webb Spinner Visions sets up website hosting and your domain on accounts you own. Included with every website package. You keep the logins. Not a monthly host. Nashville studio.",
         active="hosting.html",
         body=body,
     )
