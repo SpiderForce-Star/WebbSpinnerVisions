@@ -32,6 +32,8 @@
     try {
       if (matchMedia("(prefers-reduced-motion: reduce)").matches || sessionStorage.getItem("wsv-intro") === "seen")
         document.documentElement.classList.add("intro-done");
+      if (matchMedia("(max-width: 900px) and (orientation: portrait)").matches)
+        document.documentElement.classList.add("film-portrait");
     } catch (e) {}
   </script>
   
@@ -96,6 +98,31 @@
           </div>
           <div class="film-body">
             <p>Logo animation flowing into a fall-festival promo, 30 s vertical.</p>
+          </div>
+        </article>
+        
+        <article class="logo-reveal-card orient-card promo-lead" id="rouxs-promo">
+          <div class="film-body">
+            <h3>Roux's Creole Cafe: entrance film</h3>
+          </div>
+          <div class="orient-frame">
+            <video id="rouxs-promo-video" class="orient-video" controls muted playsinline webkit-playsinline preload="metadata" poster="assets/rouxs-promo-poster-16x9.jpg?v=20261205r1" width="1280" height="720" data-orient data-poster-landscape="assets/rouxs-promo-poster-16x9.jpg?v=20261205r1" data-poster-portrait="assets/rouxs-promo-poster-9x16.jpg?v=20261205r1" aria-describedby="rouxs-promo-age" aria-label="Roux's Creole Cafe: entrance film">
+              <source src="videos/rouxs-intro-9x16.mp4?v=20261205r1" type="video/mp4" media="(max-width: 900px) and (orientation: portrait)">
+              <source src="videos/rouxs-intro-16x9.mp4?v=20261205r1" type="video/mp4">
+            </video>
+          </div>
+          <script>
+            (function () {
+              var frame = document.currentScript.previousElementSibling;
+              var v = frame && frame.querySelector("video");
+              if (!v) return;
+              if (window.matchMedia("(max-width: 900px) and (orientation: portrait)").matches && v.dataset.posterPortrait)
+                v.poster = v.dataset.posterPortrait;
+            })();
+          </script>
+          <div class="film-body">
+            <p>Entrance film for Roux's Creole Cafe in downtown Gallatin — the mark, the menu, and the room. 49 s.</p>
+            <p id="rouxs-promo-age" class="age-note">Must be 21+. Please drink responsibly.</p>
           </div>
         </article>
         <div class="film-grid">

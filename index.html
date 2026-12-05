@@ -32,6 +32,8 @@
     try {
       if (matchMedia("(prefers-reduced-motion: reduce)").matches || sessionStorage.getItem("wsv-intro") === "seen")
         document.documentElement.classList.add("intro-done");
+      if (matchMedia("(max-width: 900px) and (orientation: portrait)").matches)
+        document.documentElement.classList.add("film-portrait");
     } catch (e) {}
   </script>
   <script type="application/ld+json">
