@@ -1472,6 +1472,39 @@ html.intro-done .intro { display: none !important; }
 }
 body.intro-lock { overflow: hidden; }
 
+/* Card tiles alternate 4px red / blue inside each group. First tile red.
+   The stroke stays inside the box so a thicker border does not grow the layout.
+   Buttons, inputs, nav, and images are not in this list. */
+.svc,
+.pkg,
+.work-card,
+.film-card,
+.offer,
+.card,
+.not-box,
+.cta-band,
+.route,
+.host-steps > li,
+.bd-list > li,
+.logo-reveal-card {
+  box-sizing: border-box;
+  border: 4px solid rgba(255, 59, 48, 0.7);
+}
+.svc-grid > .svc:nth-child(even),
+.pkg-grid > .pkg:nth-child(even),
+.work-grid > .work-card:nth-child(even),
+.film-grid > .film-card:nth-child(even),
+.offer-grid > .offer:nth-child(even),
+.cap-grid > .card:nth-child(even),
+.route-grid > .route:nth-child(even),
+.host-steps > li:nth-child(even),
+.bd-list > li:nth-child(even),
+.logo-reveal-row > .logo-reveal-card:nth-child(even),
+.wrap > .logo-reveal-card:nth-child(even),
+.host-steps + .not-box {
+  border-color: rgba(59, 139, 255, 0.7);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .hero-media video { display: none; }
